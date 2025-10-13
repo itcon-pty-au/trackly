@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F3E5F5;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#E8DEF8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFD8E4;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6750A4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7D5260;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+  
+  <rect x="100" y="115" width="120" height="120" rx="24" fill="url(#logoGrad)"/>
+  <path d="M130 175 L156 201 L190 167" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  
+  <text x="240" y="195" font-family="Poppins, sans-serif" font-size="72" font-weight="bold" fill="#1D1B20">Trackly</text>
+  <text x="240" y="245" font-family="Inter, sans-serif" font-size="32" fill="#49454F">Your Flexible Metrics Tracking Companion</text>
+  
+  <rect x="100" y="310" width="1000" height="280" rx="24" fill="white" opacity="0.6"/>
+  <circle cx="250" cy="380" r="30" fill="#6750A4" opacity="0.3"/>
+  <circle cx="250" cy="460" r="30" fill="#7D5260" opacity="0.3"/>
+  <circle cx="250" cy="540" r="30" fill="#625B71" opacity="0.3"/>
+  
+  <rect x="310" y="360" width="200" height="40" rx="8" fill="#6750A4" opacity="0.2"/>
+  <rect x="310" y="440" width="250" height="40" rx="8" fill="#7D5260" opacity="0.2"/>
+  <rect x="310" y="520" width="180" height="40" rx="8" fill="#625B71" opacity="0.2"/>
+  
+  <rect x="600" y="340" width="450" height="220" rx="16" fill="white" opacity="0.8"/>
+  <text x="650" y="380" font-family="Inter, sans-serif" font-size="24" font-weight="600" fill="#6750A4">Custom Trackers</text>
+  <text x="650" y="420" font-family="Inter, sans-serif" font-size="18" fill="#49454F">Track anything that matters</text>
+  <text x="650" y="460" font-family="Inter, sans-serif" font-size="18" fill="#49454F">AI-powered insights</text>
+  <text x="650" y="500" font-family="Inter, sans-serif" font-size="18" fill="#49454F">Privacy-first design</text>
+</svg>

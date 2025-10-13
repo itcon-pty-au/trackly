@@ -1,0 +1,69 @@
+{
+  "version": "2.0",
+  "templates": [
+    {
+      "id": "book_tracker",
+      "name": "Book Tracker",
+      "icon": "📚",
+      "description": "Track your reading journey with books, chapters, and ratings",
+      "color": "#8D6E63",
+      "category": "lifestyle",
+      "parameters": [
+        {
+          "name": "Book Title",
+          "unit": "",
+          "inputType": "FREE_TEXT",
+          "listValues": null,
+          "targetValue": null,
+          "showInChart": false,
+          "chartColor": null
+        },
+        {
+          "name": "Author",
+          "unit": "",
+          "inputType": "FREE_TEXT",
+          "listValues": null,
+          "targetValue": null,
+          "showInChart": false,
+          "chartColor": null
+        },
+        {
+          "name": "Pages Read",
+          "unit": "pages",
+          "inputType": "FREE_TEXT",
+          "listValues": null,
+          "targetValue": null,
+          "showInChart": true,
+          "chartColor": "#8D6E63"
+        },
+        {
+          "name": "Chapter",
+          "unit": "",
+          "inputType": "FREE_TEXT",
+          "listValues": null,
+          "targetValue": null,
+          "showInChart": false,
+          "chartColor": null
+        },
+        {
+          "name": "Rating",
+          "unit": "",
+          "inputType": "LIST",
+          "listValues": "⭐,⭐⭐,⭐⭐⭐,⭐⭐⭐⭐,⭐⭐⭐⭐⭐",
+          "targetValue": null,
+          "showInChart": false,
+          "chartColor": null
+        },
+        {
+          "name": "Notes",
+          "unit": "",
+          "inputType": "TEXT_AREA",
+          "listValues": null,
+          "targetValue": null,
+          "showInChart": false,
+          "chartColor": null
+        }
+      ]
+    }
+  ]
+}

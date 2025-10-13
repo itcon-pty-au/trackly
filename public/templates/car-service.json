@@ -1,0 +1,69 @@
+{
+  "version": "2.0",
+  "templates": [
+    {
+      "id": "car_service",
+      "name": "Car Service",
+      "icon": "🚗",
+      "description": "Keep track of vehicle maintenance, services, and repairs",
+      "color": "#42A5F5",
+      "category": "lifestyle",
+      "parameters": [
+        {
+          "name": "Service Type",
+          "unit": "",
+          "inputType": "LIST",
+          "listValues": "Oil Change,Tire Rotation,Brake Service,General Checkup,Repair,Car Wash,Other",
+          "targetValue": null,
+          "showInChart": false,
+          "chartColor": null
+        },
+        {
+          "name": "Mileage",
+          "unit": "km",
+          "inputType": "FREE_TEXT",
+          "listValues": null,
+          "targetValue": null,
+          "showInChart": true,
+          "chartColor": "#42A5F5"
+        },
+        {
+          "name": "Cost",
+          "unit": "$",
+          "inputType": "FREE_TEXT",
+          "listValues": null,
+          "targetValue": null,
+          "showInChart": true,
+          "chartColor": "#66BB6A"
+        },
+        {
+          "name": "Service Center",
+          "unit": "",
+          "inputType": "FREE_TEXT",
+          "listValues": null,
+          "targetValue": null,
+          "showInChart": false,
+          "chartColor": null
+        },
+        {
+          "name": "Next Service Due",
+          "unit": "km",
+          "inputType": "FREE_TEXT",
+          "listValues": null,
+          "targetValue": null,
+          "showInChart": false,
+          "chartColor": null
+        },
+        {
+          "name": "Notes",
+          "unit": "",
+          "inputType": "TEXT_AREA",
+          "listValues": null,
+          "targetValue": null,
+          "showInChart": false,
+          "chartColor": null
+        }
+      ]
+    }
+  ]
+}

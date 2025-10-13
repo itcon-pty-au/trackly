@@ -1,0 +1,60 @@
+{
+  "version": "2.0",
+  "templates": [
+    {
+      "id": "expense_tracker",
+      "name": "Expense Tracker",
+      "icon": "💰",
+      "description": "Monitor your spending habits and budget across categories",
+      "color": "#66BB6A",
+      "category": "lifestyle",
+      "parameters": [
+        {
+          "name": "Amount",
+          "unit": "$",
+          "inputType": "FREE_TEXT",
+          "listValues": null,
+          "targetValue": null,
+          "showInChart": true,
+          "chartColor": "#66BB6A"
+        },
+        {
+          "name": "Category",
+          "unit": "",
+          "inputType": "LIST",
+          "listValues": "Food,Transport,Shopping,Bills,Entertainment,Healthcare,Education,Other",
+          "targetValue": null,
+          "showInChart": false,
+          "chartColor": null
+        },
+        {
+          "name": "Payment Method",
+          "unit": "",
+          "inputType": "LIST",
+          "listValues": "Cash,Credit Card,Debit Card,UPI,Bank Transfer",
+          "targetValue": null,
+          "showInChart": false,
+          "chartColor": null
+        },
+        {
+          "name": "Description",
+          "unit": "",
+          "inputType": "FREE_TEXT",
+          "listValues": null,
+          "targetValue": null,
+          "showInChart": false,
+          "chartColor": null
+        },
+        {
+          "name": "Notes",
+          "unit": "",
+          "inputType": "TEXT_AREA",
+          "listValues": null,
+          "targetValue": null,
+          "showInChart": false,
+          "chartColor": null
+        }
+      ]
+    }
+  ]
+}

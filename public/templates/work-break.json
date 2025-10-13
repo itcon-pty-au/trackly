@@ -1,0 +1,69 @@
+{
+  "version": "2.0",
+  "templates": [
+    {
+      "id": "work_break",
+      "name": "Work Break",
+      "icon": "☕",
+      "description": "Track break times and duration to maintain work-life balance",
+      "color": "#FF8A65",
+      "category": "productivity",
+      "parameters": [
+        {
+          "name": "Break Type",
+          "unit": "",
+          "inputType": "LIST",
+          "listValues": "Coffee Break,Lunch Break,Short Break,Long Break,Walk Break",
+          "targetValue": null,
+          "showInChart": false,
+          "chartColor": null
+        },
+        {
+          "name": "Duration",
+          "unit": "minutes",
+          "inputType": "FREE_TEXT",
+          "listValues": null,
+          "targetValue": "15",
+          "showInChart": true,
+          "chartColor": "#FF8A65"
+        },
+        {
+          "name": "Start Time",
+          "unit": "",
+          "inputType": "FREE_TEXT",
+          "listValues": null,
+          "targetValue": null,
+          "showInChart": false,
+          "chartColor": null
+        },
+        {
+          "name": "Activity",
+          "unit": "",
+          "inputType": "LIST",
+          "listValues": "Coffee,Snack,Walk,Meditation,Social,Rest,Other",
+          "targetValue": null,
+          "showInChart": false,
+          "chartColor": null
+        },
+        {
+          "name": "Refreshed",
+          "unit": "",
+          "inputType": "CHECKBOX",
+          "listValues": null,
+          "targetValue": null,
+          "showInChart": false,
+          "chartColor": null
+        },
+        {
+          "name": "Notes",
+          "unit": "",
+          "inputType": "TEXT_AREA",
+          "listValues": null,
+          "targetValue": null,
+          "showInChart": false,
+          "chartColor": null
+        }
+      ]
+    }
+  ]
+}

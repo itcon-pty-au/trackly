@@ -1,0 +1,148 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Privacy Policy - Trackly">
+  <section class="section-padding">
+    <div class="container max-w-4xl">
+      <h1 class="font-display text-5xl md:text-6xl font-bold mb-6">Privacy Policy</h1>
+      <p class="text-gray-600 dark:text-gray-400 mb-12">Last updated: October 11, 2025</p>
+
+      <div class="prose prose-lg dark:prose-invert max-w-none">
+        <div class="card mb-8">
+          <h2 class="font-display text-2xl font-bold mb-4">Our Privacy Commitment</h2>
+          <p class="text-gray-600 dark:text-gray-400">
+            At Trackly, privacy is not an afterthought—it's a core principle. We believe your personal data belongs to you, and you alone. This privacy policy explains our approach to data handling and your rights as a user.
+          </p>
+        </div>
+
+        <div class="space-y-8">
+          <div class="card">
+            <h2 class="font-display text-2xl font-bold mb-4">Data Storage & Collection</h2>
+            <h3 class="font-semibold text-lg mb-2">What We Store</h3>
+            <p class="text-gray-600 dark:text-gray-400 mb-4">
+              Trackly stores all your tracking data locally on your Android device using SQLite database. This includes:
+            </p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400 mb-4">
+              <li>Custom trackers you create (names, custom fields, settings)</li>
+              <li>Tracking entries (values, dates, notes, photos)</li>
+              <li>App settings and preferences</li>
+              <li>Reminders and notifications configurations</li>
+            </ul>
+            <h3 class="font-semibold text-lg mb-2">What We Don't Collect</h3>
+            <p class="text-gray-600 dark:text-gray-400">
+              We do not collect, transmit, or store any of your data on external servers. No accounts, no analytics, no tracking pixels, no third-party data sharing.
+            </p>
+          </div>
+
+          <div class="card">
+            <h2 class="font-display text-2xl font-bold mb-4">Offline-First Architecture</h2>
+            <p class="text-gray-600 dark:text-gray-400 mb-4">
+              Trackly is designed to work 100% offline. All features function without an internet connection:
+            </p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400">
+              <li>Create and manage unlimited trackers</li>
+              <li>Add tracking entries with photos</li>
+              <li>View analytics and charts</li>
+              <li>Use AI features (when configured with local models)</li>
+              <li>Set reminders and notifications</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h2 class="font-display text-2xl font-bold mb-4">AI Features</h2>
+            <p class="text-gray-600 dark:text-gray-400 mb-4">
+              Trackly includes optional AI-powered insights and chat features. These features require you to provide your own API key from supported providers (OpenAI, Anthropic, Google Gemini, or GitHub Models).
+            </p>
+            <div class="bg-tertiary/10 dark:bg-tertiary-dark/10 rounded-2xl p-4 mb-4">
+              <p class="text-sm font-medium mb-2">⚠️ Important AI Privacy Notice:</p>
+              <p class="text-sm text-gray-600 dark:text-gray-400">
+                When you use AI features, your tracking data may be sent to the AI provider you've configured (e.g., OpenAI, Google). This data is processed according to their privacy policies. We recommend reviewing your chosen AI provider's data handling practices.
+              </p>
+            </div>
+            <p class="text-gray-600 dark:text-gray-400">
+              You have complete control: AI features are entirely optional and can be disabled at any time in settings.
+            </p>
+          </div>
+
+          <div class="card">
+            <h2 class="font-display text-2xl font-bold mb-4">Data Security</h2>
+            <p class="text-gray-600 dark:text-gray-400 mb-4">
+              Your data security is paramount:
+            </p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400">
+              <li><strong>Local Storage:</strong> All data is stored locally on your device using Android's secure SQLite database</li>
+              <li><strong>Password Protection:</strong> Optional password protection with encryption for sensitive data</li>
+              <li><strong>No External Access:</strong> No one, including us, can access your data</li>
+              <li><strong>Device Security:</strong> Your data security depends on your device's security settings</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h2 class="font-display text-2xl font-bold mb-4">Data Backup & Export</h2>
+            <p class="text-gray-600 dark:text-gray-400 mb-4">
+              You have full control over your data:
+            </p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400">
+              <li><strong>Export:</strong> Export all your data at any time in JSON format</li>
+              <li><strong>Import:</strong> Import previously exported data</li>
+              <li><strong>Backup:</strong> Create backups to your device storage or cloud services of your choice</li>
+              <li><strong>Delete:</strong> Permanently delete all data from the app</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h2 class="font-display text-2xl font-bold mb-4">Permissions</h2>
+            <p class="text-gray-600 dark:text-gray-400 mb-4">
+              Trackly requests the following Android permissions:
+            </p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400">
+              <li><strong>Storage:</strong> To save photos and export/import data</li>
+              <li><strong>Camera:</strong> To take photos for tracking entries (optional)</li>
+              <li><strong>Notifications:</strong> To send reminders (optional)</li>
+            </ul>
+            <p class="text-gray-600 dark:text-gray-400 mt-4">
+              All permissions are used only for their stated purposes and you can revoke them at any time in Android settings.
+            </p>
+          </div>
+
+          <div class="card">
+            <h2 class="font-display text-2xl font-bold mb-4">Children's Privacy</h2>
+            <p class="text-gray-600 dark:text-gray-400">
+              Trackly does not collect any personal information from anyone, including children under 13. Since all data is stored locally, children can use the app safely under parental guidance.
+            </p>
+          </div>
+
+          <div class="card">
+            <h2 class="font-display text-2xl font-bold mb-4">Changes to This Policy</h2>
+            <p class="text-gray-600 dark:text-gray-400">
+              We may update this privacy policy from time to time. Any changes will be reflected on this page with an updated "Last updated" date. Continued use of the app after changes constitutes acceptance of the updated policy.
+            </p>
+          </div>
+
+          <div class="card">
+            <h2 class="font-display text-2xl font-bold mb-4">Contact Us</h2>
+            <p class="text-gray-600 dark:text-gray-400">
+              If you have any questions about this privacy policy or Trackly's data practices, please contact us at:
+            </p>
+            <p class="text-primary dark:text-primary-dark font-medium mt-2">
+              privacy@trackly.app
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-12 p-6 bg-primary-container dark:bg-primary-container-dark rounded-3xl">
+          <h3 class="font-display text-xl font-bold mb-2">TL;DR - Privacy Summary</h3>
+          <p class="text-gray-700 dark:text-gray-300">
+            ✅ All data stays on your device<br/>
+            ✅ No accounts, no servers, no tracking<br/>
+            ✅ Works 100% offline<br/>
+            ✅ Optional AI features with your own API keys<br/>
+            ✅ Export your data anytime<br/>
+            ✅ You're in complete control
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
