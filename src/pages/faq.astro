@@ -1,0 +1,903 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="FAQ - Trackly" description="Frequently asked questions about Trackly - Your flexible metrics tracking companion">
+  <section class="section-padding">
+    <div class="container">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+          <h1 class="font-display text-5xl md:text-6xl font-bold mb-6">Frequently Asked Questions</h1>
+          <p class="text-xl text-gray-600 dark:text-gray-400">
+            Find answers to common questions about Trackly
+          </p>
+        </div>
+
+        <!-- Search Box -->
+        <div class="mb-8">
+          <div class="relative">
+            <input
+              type="text"
+              id="faq-search"
+              placeholder="Search FAQs..."
+              class="w-full px-4 py-3 pl-12 rounded-xl border-2 border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 focus:border-[#6750A4] dark:focus:border-[#D0BCFF] focus:outline-none transition-colors"
+            />
+            <svg class="w-5 h-5 absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+          <p id="search-results-count" class="text-sm text-gray-500 dark:text-gray-400 mt-2 hidden">
+            Showing <span id="results-count">0</span> result(s)
+          </p>
+        </div>
+
+        <!-- FAQ Items -->
+        <div id="faq-container" class="space-y-4">
+          
+          <!-- General Questions -->
+          <div class="faq-category">
+            <h2 class="font-display text-2xl font-bold mb-4 text-[#6750A4] dark:text-[#D0BCFF]">General Questions</h2>
+            
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">What is Trackly?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  Trackly is a flexible, AI-powered metrics tracking Android app that works like a CMS for your personal data. Unlike rigid pre-built tracking apps, Trackly lets you create unlimited custom trackers with your own custom fields. Track anything from health metrics to reading progress, workout routines to plant growth - all with the exact parameters you need.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">Is Trackly free?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300 mb-3">
+                  Yes! Trackly is free to use with ALL features included. The free tier includes:
+                </p>
+                <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
+                  <li>Up to 3 custom trackers</li>
+                  <li>1 profile</li>
+                  <li>Unlimited entries and parameters</li>
+                  <li>ALL AI features (chat, insights, chart generation)</li>
+                  <li>All 8 chart types</li>
+                  <li>Unlimited reminders</li>
+                  <li>Backup & restore</li>
+                  <li>Import/export data</li>
+                  <li>Template sharing</li>
+                </ul>
+                <p class="text-gray-700 dark:text-gray-300 mt-3">
+                  Premium ($1.99/month) simply removes the limits: unlimited trackers and unlimited profiles. That's it - no other feature restrictions!
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">What platforms does Trackly support?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  Trackly is currently available for Android devices running Android 8.0 (Oreo) or higher. Support for iOS and web platforms is planned for future releases.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">Do I need an internet connection to use Trackly?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  No! Trackly works completely offline. All your data is stored locally on your device using SQLite. You only need internet for AI features like chat insights and generating tracker recommendations. All core tracking functionality works without any internet connection.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom Trackers -->
+          <div class="faq-category">
+            <h2 class="font-display text-2xl font-bold mb-4 mt-8 text-[#6750A4] dark:text-[#D0BCFF]">Custom Trackers</h2>
+            
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">How do I create a custom tracker?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300 mb-3">
+                  Creating a custom tracker is easy:
+                </p>
+                <ol class="list-decimal list-inside space-y-2 text-gray-700 dark:text-gray-300">
+                  <li>Tap the "+" button on the main Trackers screen</li>
+                  <li>Give your tracker a name and optional description</li>
+                  <li>Choose an icon and color to identify it</li>
+                  <li>Add custom parameters (fields) that you want to track</li>
+                  <li>Configure each parameter's type (number, text, date, photo, etc.)</li>
+                  <li>Save your tracker and start logging entries!</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">What types of parameters can I add to a tracker?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300 mb-3">
+                  Trackly supports 10 different parameter types to fit any tracking need:
+                </p>
+                <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+                  <li><strong>Free Text:</strong> Single-line text or number input</li>
+                  <li><strong>Text Area:</strong> Multi-line text for longer notes and descriptions</li>
+                  <li><strong>Number:</strong> Numeric-only input with decimal support</li>
+                  <li><strong>Checkbox:</strong> Boolean yes/no or true/false tracking</li>
+                  <li><strong>List:</strong> Dropdown with predefined options you customize</li>
+                  <li><strong>Date:</strong> Date picker for tracking specific dates</li>
+                  <li><strong>Time:</strong> Time picker in hour:minute format</li>
+                  <li><strong>Slider:</strong> Range slider with configurable min/max/step values</li>
+                  <li><strong>Photo:</strong> Photo capture via camera or gallery for visual tracking</li>
+                  <li><strong>Location:</strong> GPS coordinates for tracking places and routes</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">Can I edit or delete a tracker after creating it?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300 mb-3">
+                  Yes! You have full control over your trackers:
+                </p>
+                <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+                  <li>Edit tracker name, description, icon (any emoji), and color (59 colors available, plus "None" option)</li>
+                  <li>Change the category (10 categories: Health & Fitness, Mental Wellness, Learning, Time Management, Finances, Home & Household, Social & Relationships, Hobbies, Work & Career, Other)</li>
+                  <li>Add, edit, or remove custom parameters</li>
+                  <li>Manage reminders and notification settings</li>
+                  <li>Toggle visibility in Tracker tab and Track tab</li>
+                  <li>Reorder trackers using drag-and-drop</li>
+                  <li>Create and manage charts for data visualization</li>
+                  <li>Share your tracker as a template via GitHub</li>
+                </ul>
+                <p class="text-gray-700 dark:text-gray-300 mt-3">
+                  You can also delete trackers, though this will permanently remove all associated entries, parameters, and reminders, so use with caution.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">How many trackers can I create?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  There's no limit! You can create unlimited trackers and log unlimited entries. Trackly is designed to grow with your tracking needs, whether you're tracking 2 things or 200.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Features -->
+          <div class="faq-category">
+            <h2 class="font-display text-2xl font-bold mb-4 mt-8 text-[#6750A4] dark:text-[#D0BCFF]">AI Features</h2>
+            
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">What can the AI assistant do?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300 mb-3">
+                  Trackly's AI assistant is your personal data analyst and tracking companion. It can:
+                </p>
+                <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+                  <li>Create custom trackers through natural conversation</li>
+                  <li>Generate charts and visualizations from your data (8 chart types: line, bar, pie, area, scatter, grouped bar, stacked area, horizontal bar)</li>
+                  <li>Analyze trends, patterns, and anomalies in your tracking data</li>
+                  <li>Provide personalized insights and actionable recommendations</li>
+                  <li>Answer questions about your data in natural language</li>
+                  <li>Detect correlations between different trackers</li>
+                  <li>Generate summaries and progress reports</li>
+                  <li>Help you set up reminders with natural language (e.g., "remind me every 4 hours")</li>
+                  <li>Suggest tracker ideas from templates or custom configurations</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">Is my data used to train AI models?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  No, absolutely not. Your tracking data is never used to train AI models. When you use AI features, your data is sent securely to process your request and then immediately discarded. We respect your privacy and never store or use your personal tracking data beyond providing you with insights.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">Can I customize the AI assistant's personality?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  Yes! You can customize how the AI assistant communicates with you. Choose from different personality presets (Professional, Friendly, Motivational, etc.) or create your own custom personality by defining the tone, style, and approach you prefer.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">Do AI features work offline?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  No, AI features require an internet connection to function. However, all your core tracking functionality works completely offline. You can continue to log entries, view your data, and use all non-AI features without internet.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">What chart types are available?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300 mb-3">
+                  Trackly offers 8 different chart types for visualizing your data:
+                </p>
+                <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+                  <li><strong>Line Chart:</strong> Perfect for trends over time (e.g., weight changes, mood patterns)</li>
+                  <li><strong>Bar Chart:</strong> Great for categorical comparisons and discrete data points</li>
+                  <li><strong>Area Chart:</strong> Shows volume and magnitude over time with filled areas</li>
+                  <li><strong>Pie Chart:</strong> Displays proportions and percentages of a whole</li>
+                  <li><strong>Scatter Chart:</strong> Reveals correlations between two variables</li>
+                  <li><strong>Grouped Bar Chart:</strong> Compares multiple series side-by-side</li>
+                  <li><strong>Stacked Area Chart:</strong> Shows cumulative totals with individual contributions</li>
+                  <li><strong>Horizontal Bar Chart:</strong> Like bar charts but better for long category names</li>
+                </ul>
+                <p class="text-gray-700 dark:text-gray-300 mt-3">
+                  You can create charts via AI chat (natural language) or manually in tracker settings. All charts support touch interaction and date range filtering.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Data Management -->
+          <div class="faq-category">
+            <h2 class="font-display text-2xl font-bold mb-4 mt-8 text-[#6750A4] dark:text-[#D0BCFF]">Data Management</h2>
+            
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">Where is my data stored?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  All your data is stored locally on your Android device using SQLite database. Nothing is stored in the cloud unless you explicitly create a backup. This means you have complete control over your data and can use Trackly entirely offline.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">Can I backup my data?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  Yes! Trackly includes comprehensive backup and restore features. You can create a complete backup of all your trackers, entries, and settings as a JSON file. Save this file to your device storage, cloud storage (Google Drive, Dropbox), or any location you prefer. You can restore from a backup at any time.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">Can I export my data?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  Absolutely! You can export your data in multiple formats including CSV (for spreadsheets) and JSON (for programmatic access). Export individual trackers or all your data at once. This ensures you always have access to your data and can analyze it with external tools if needed.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">Can I import data from other apps?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  Yes! Trackly supports importing data from CSV files. If you have data from another tracking app, export it as CSV and import it into Trackly. The import wizard will guide you through mapping columns to tracker parameters. You can preview the data before confirming the import.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">What happens if I lose my phone?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  Since data is stored locally, it's important to create regular backups. We recommend saving backups to cloud storage (like Google Drive) so you can restore your data on a new device. Set reminders to create backups regularly, or automate this through your device's file sync settings.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Templates & Sharing -->
+          <div class="faq-category">
+            <h2 class="font-display text-2xl font-bold mb-4 mt-8 text-[#6750A4] dark:text-[#D0BCFF]">Templates & Sharing</h2>
+            
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">What are tracker templates?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  Templates are pre-configured trackers created by the Trackly community. They provide a quick-start option for common tracking needs like fitness, reading, mood tracking, etc. You can browse the template library, preview templates, and install them with one tap. Once installed, you can customize them to fit your exact needs.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">Can I share my custom trackers?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300 mb-3">
+                  Yes! Trackly offers integrated GitHub template sharing:
+                </p>
+                <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+                  <li>Share any tracker as a template by clicking "Share as Template" in the tracker settings</li>
+                  <li>Enter your GitHub username to submit your tracker as a GitHub issue</li>
+                  <li>Your tracker configuration (including all parameters, types, units, and settings) is serialized and submitted</li>
+                  <li>If you update a shared tracker, it automatically updates the GitHub issue</li>
+                  <li>Other users can browse and install your template with one tap from the "Explore Templates" screen</li>
+                  <li>Track your sharing status with built-in indicators</li>
+                </ul>
+                <p class="text-gray-700 dark:text-gray-300 mt-3">
+                  This makes it easy to share your tracking setups with friends, family, or the broader Trackly community!
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">How do built-in templates work?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  Trackly includes curated built-in templates for common tracking needs. These templates come pre-configured with appropriate parameters, input types (including slider ranges and list values), units of measurement, and suggested target values. You can browse templates in the "Explore Templates" screen, preview their configuration, and install them with one tap. Once installed, you can customize them to fit your exact needs - they're just a starting point to get you tracking faster!
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Premium Features -->
+          <div class="faq-category">
+            <h2 class="font-display text-2xl font-bold mb-4 mt-8 text-[#6750A4] dark:text-[#D0BCFF]">Premium Features</h2>
+            
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">What's included in Trackly Premium?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300 mb-3">
+                  Trackly Premium ($1.99/month) is simple - it removes the free tier limits:
+                </p>
+                <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+                  <li><strong>📊 Unlimited Trackers:</strong> Create as many trackers as you need (free tier: 3 trackers)</li>
+                  <li><strong>👥 Unlimited Profiles:</strong> Track data for your entire family (free tier: 1 profile)</li>
+                </ul>
+                <p class="text-gray-700 dark:text-gray-300 mt-3">
+                  <strong>That's it!</strong> Every other feature is included in the free version - unlimited entries, all 10 parameter types, all AI features including chart generation and insights, all 8 chart types, unlimited reminders, backup/restore, import/export, and template sharing. We believe everyone should have access to powerful tracking tools.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">How much does Premium cost?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  Trackly Premium is $1.99/month (recurring subscription). This simple price unlocks unlimited trackers and unlimited profiles. No hidden fees, no tiers - just one straightforward subscription that removes the free tier limits. You can cancel anytime through the Google Play Store.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">What are the free tier limits?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300 mb-3">
+                  The free tier has only 2 limits:
+                </p>
+                <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+                  <li><strong>3 trackers maximum</strong> - You can create up to 3 custom trackers</li>
+                  <li><strong>1 profile only</strong> - Single profile for tracking your own data</li>
+                </ul>
+                <p class="text-gray-700 dark:text-gray-300 mt-3">
+                  <strong>Everything else is unlimited and free:</strong> Unlimited entries per tracker, unlimited parameters per tracker, unlimited reminders, full AI access (chat, insights, charts), all 8 chart types, data export/import, backup/restore, and template sharing. We don't restrict features - only the number of trackers and profiles.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">Can I try Premium before purchasing?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  Yes! New users receive a free trial period to explore all Premium features. The trial duration is shown when you start the subscription process in the app. No credit card required for the trial.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">What happens if I cancel Premium?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  You'll continue to have Premium access until the end of your current billing period. After that, you'll revert to the free tier (3 trackers, 1 profile). All your data remains intact - you just won't be able to create new trackers beyond the limit or add new profiles. All other features (AI, charts, reminders, etc.) continue to work normally. You can resubscribe at any time to regain unlimited access.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reminders & Notifications -->
+          <div class="faq-category">
+            <h2 class="font-display text-2xl font-bold mb-4 mt-8 text-[#6750A4] dark:text-[#D0BCFF]">Reminders & Notifications</h2>
+            
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">Can I set reminders to log entries?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300 mb-3">
+                  Yes! Trackly offers flexible reminder options with 5 different reminder types:
+                </p>
+                <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+                  <li><strong>One-Time:</strong> Single reminder at a specific date and time</li>
+                  <li><strong>Daily Schedule:</strong> Repeats daily at specific times on selected days of the week</li>
+                  <li><strong>Multiple Daily:</strong> Multiple reminders per day within a time range (e.g., 3 times between 9 AM and 9 PM)</li>
+                  <li><strong>Interval:</strong> Repeats at regular intervals (e.g., every 4 hours, every 2 days)</li>
+                  <li><strong>Advanced:</strong> Use cron expressions for complex custom schedules</li>
+                </ul>
+                <p class="text-gray-700 dark:text-gray-300 mt-3">
+                  You can set reminders at the tracker level (for the whole tracker) or at the entry level (for specific entries like birthdays or appointments). Each tracker can have multiple reminders with customizable notification preferences.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">How do I manage notification permissions?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  You can manage notification permissions in your device's app settings. On Android 13+, you'll be prompted to allow notifications when you create your first reminder. You can also enable/disable notifications for Trackly at any time through Android Settings > Apps > Trackly > Notifications.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">Can I snooze reminders?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  Reminder snooze functionality is planned for a future update. Currently, you can dismiss reminders or tap to open the app and log your entry. You can also temporarily disable reminders in the tracker settings by toggling the active status, or customize notification preferences to disable phone notifications, dashboard notifications, or haptic feedback individually.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Data Analysis & Insights -->
+          <div class="faq-category">
+            <h2 class="font-display text-2xl font-bold mb-4 mt-8 text-[#6750A4] dark:text-[#D0BCFF]">Data Analysis & Insights</h2>
+            
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">How does data aggregation work in charts?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300 mb-3">
+                  Trackly's AI intelligently aggregates your data based on the time range and metric type:
+                </p>
+                <p class="text-gray-700 dark:text-gray-300 mb-3">
+                  <strong>Time Grouping Options:</strong>
+                </p>
+                <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300 ml-4">
+                  <li>None (individual entries), Day, Week, Month, Year</li>
+                </ul>
+                <p class="text-gray-700 dark:text-gray-300 mt-3 mb-3">
+                  <strong>Aggregation Functions:</strong>
+                </p>
+                <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300 ml-4">
+                  <li><strong>Average:</strong> Mean value (default for most metrics)</li>
+                  <li><strong>Sum:</strong> Total accumulation (e.g., water intake, exercise minutes)</li>
+                  <li><strong>Count:</strong> Number of entries (e.g., workout frequency)</li>
+                  <li><strong>Min/Max:</strong> Minimum or maximum value in period</li>
+                  <li><strong>First/Last:</strong> First or last recorded value</li>
+                </ul>
+                <p class="text-gray-700 dark:text-gray-300 mt-3">
+                  The AI automatically selects the best combination based on your request. For example, "daily average mood for the last month" groups by day and uses average aggregation.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">What insights can the AI provide about my data?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300 mb-3">
+                  Trackly's AI analyzes your data to provide 6 types of insights:
+                </p>
+                <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+                  <li><strong>Trend Analysis:</strong> Identifies direction (increasing, decreasing, stable, cyclical) and rate of change</li>
+                  <li><strong>Anomaly Detection:</strong> Flags unusual spikes, missing data periods, or inconsistent patterns</li>
+                  <li><strong>Correlation Analysis:</strong> Reveals relationships between different trackers (e.g., "Sleep and mood seem positively correlated")</li>
+                  <li><strong>Goal Progress:</strong> Tracks current vs target values with timeline estimates</li>
+                  <li><strong>Pattern Recognition:</strong> Detects recurring patterns like "weekend spikes" or "morning dips"</li>
+                  <li><strong>Actionable Suggestions:</strong> Provides personalized recommendations based on your data</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">Can I filter charts by date range?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300 mb-3">
+                  Yes! All charts in the Insights screen support dynamic date range filtering with 9 time ranges:
+                </p>
+                <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
+                  <li>Last 7 Days, Last 30 Days, Last 3 Months, Last 6 Months</li>
+                  <li>This Year, Last Year, All Time</li>
+                  <li>Custom Range (select specific start and end dates)</li>
+                </ul>
+                <p class="text-gray-700 dark:text-gray-300 mt-3">
+                  Charts update instantly when you change the date range, and all chart types support touch interaction to see exact values at any data point.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Privacy & Security -->
+          <div class="faq-category">
+            <h2 class="font-display text-2xl font-bold mb-4 mt-8 text-[#6750A4] dark:text-[#D0BCFF]">Privacy & Security</h2>
+            
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">Is my data private?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  Absolutely. All your tracking data is stored locally on your device and never uploaded to any servers. When you use AI features, only the minimum necessary data is sent securely and is immediately discarded after processing. We don't collect, store, or sell your personal data. See our Privacy Policy for complete details.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">Can I password-protect the app?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  App-level password protection is planned for a future update. For now, you can use your device's built-in security features like screen lock, app pinning, or secure folder functionality to protect your Trackly data.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">What data does Trackly collect?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  Trackly collects minimal anonymous usage data to improve the app (like crash reports and feature usage statistics). We never collect your actual tracking data or personally identifiable information. You can opt out of analytics in the app settings. See our Privacy Policy for complete details.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Technical Support -->
+          <div class="faq-category">
+            <h2 class="font-display text-2xl font-bold mb-4 mt-8 text-[#6750A4] dark:text-[#D0BCFF]">Technical Support</h2>
+            
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">I found a bug. How do I report it?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  We appreciate bug reports! You can report bugs through the app's Settings > Help & Feedback section, or by leaving a review on the Google Play Store. Please include details about what happened, what you expected to happen, and steps to reproduce the issue if possible.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">The app is crashing. What should I do?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300 mb-3">
+                  Try these troubleshooting steps:
+                </p>
+                <ol class="list-decimal list-inside space-y-2 text-gray-700 dark:text-gray-300">
+                  <li>Restart your device</li>
+                  <li>Make sure you have the latest version of Trackly installed</li>
+                  <li>Clear the app cache (Settings > Apps > Trackly > Storage > Clear Cache)</li>
+                  <li>If the problem persists, create a backup and try reinstalling the app</li>
+                  <li>Contact support with details about when the crash occurs</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">How do I request a new feature?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  We love hearing feature ideas! Submit your suggestions through Settings > Help & Feedback in the app, or leave a review on the Play Store. While we can't implement every suggestion, we carefully consider all feedback when planning future updates.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">Does Trackly work on tablets?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  Yes! Trackly works on Android tablets. The app is optimized for various screen sizes and will adapt its layout accordingly. Full tablet-optimized layouts with multi-pane views are planned for a future update.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <span class="font-semibold text-lg">What Android version is required?</span>
+                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer hidden px-6 pb-4">
+                <p class="text-gray-700 dark:text-gray-300">
+                  Trackly requires Android 8.0 (Oreo) or higher. This covers the vast majority of Android devices currently in use. We recommend using the latest Android version available for your device for the best experience.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- No Results Message -->
+        <div id="no-results" class="hidden text-center py-12">
+          <div class="text-6xl mb-4">🔍</div>
+          <h3 class="font-display text-2xl font-bold mb-2">No results found</h3>
+          <p class="text-gray-600 dark:text-gray-400">
+            Try different keywords or browse all FAQs above
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // FAQ Search and Accordion Functionality
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('faq-search') as HTMLInputElement;
+      const faqContainer = document.getElementById('faq-container') as HTMLElement;
+      const noResults = document.getElementById('no-results') as HTMLElement;
+      const searchResultsCount = document.getElementById('search-results-count') as HTMLElement;
+      const resultsCount = document.getElementById('results-count') as HTMLElement;
+      const faqItems = document.querySelectorAll('.faq-item');
+      const faqQuestions = document.querySelectorAll('.faq-question');
+
+      // Accordion functionality
+      faqQuestions.forEach((question) => {
+        question.addEventListener('click', () => {
+          const faqItem = question.closest('.faq-item') as HTMLElement;
+          const answer = faqItem.querySelector('.faq-answer') as HTMLElement;
+          const icon = question.querySelector('.faq-icon') as HTMLElement;
+
+          // Toggle current item
+          const isOpen = !answer.classList.contains('hidden');
+          
+          if (isOpen) {
+            answer.classList.add('hidden');
+            icon.style.transform = 'rotate(0deg)';
+          } else {
+            answer.classList.remove('hidden');
+            icon.style.transform = 'rotate(180deg)';
+          }
+        });
+      });
+
+      // Search functionality
+      searchInput.addEventListener('input', (e) => {
+        const searchTerm = (e.target as HTMLInputElement).value.toLowerCase().trim();
+        
+        if (searchTerm === '') {
+          // Show all items and categories
+          faqItems.forEach(item => {
+            (item as HTMLElement).style.display = 'block';
+          });
+          document.querySelectorAll('.faq-category').forEach(category => {
+            (category as HTMLElement).style.display = 'block';
+          });
+          faqContainer.style.display = 'block';
+          noResults.classList.add('hidden');
+          searchResultsCount.classList.add('hidden');
+          return;
+        }
+
+        let visibleCount = 0;
+        const categories = new Map<HTMLElement, number>();
+
+        // Filter FAQ items
+        faqItems.forEach(item => {
+          const question = item.querySelector('.faq-question span')?.textContent?.toLowerCase() || '';
+          const answer = item.querySelector('.faq-answer')?.textContent?.toLowerCase() || '';
+          const matches = question.includes(searchTerm) || answer.includes(searchTerm);
+          
+          if (matches) {
+            (item as HTMLElement).style.display = 'block';
+            visibleCount++;
+            
+            // Track which categories have visible items
+            const category = (item as HTMLElement).closest('.faq-category') as HTMLElement;
+            if (category) {
+              const count = categories.get(category) || 0;
+              categories.set(category, count + 1);
+            }
+          } else {
+            (item as HTMLElement).style.display = 'none';
+          }
+        });
+
+        // Show/hide categories based on visible items
+        document.querySelectorAll('.faq-category').forEach(category => {
+          const count = categories.get(category as HTMLElement) || 0;
+          (category as HTMLElement).style.display = count > 0 ? 'block' : 'none';
+        });
+
+        // Show/hide results
+        if (visibleCount === 0) {
+          faqContainer.style.display = 'none';
+          noResults.classList.remove('hidden');
+          searchResultsCount.classList.add('hidden');
+        } else {
+          faqContainer.style.display = 'block';
+          noResults.classList.add('hidden');
+          searchResultsCount.classList.remove('hidden');
+          resultsCount.textContent = visibleCount.toString();
+        }
+      });
+    });
+  </script>
+</Layout>
