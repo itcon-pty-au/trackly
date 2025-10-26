@@ -9,6 +9,13 @@
     scroll-behavior: smooth;
     font-family: 'Inter', system-serif, sans-serif;
   }
+  
+  /* Hide loading overlay once theme is loaded */
+  html.theme-loaded #theme-loading {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease-out;
+  }
 }
 
 @layer components {
