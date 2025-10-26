@@ -43,41 +43,63 @@ import Layout from '../layouts/Layout.astro';
               </li>
             </ul>
           </div>
-          <div class="bg-gradient-to-br from-primary/10 to-tertiary/10 rounded-3xl p-8 h-96 flex items-center justify-center">
-            <div class="text-6xl">📊</div>
+          <div class="bg-gradient-to-br from-primary/10 to-tertiary/10 rounded-3xl p-8 flex items-center justify-center" style="min-height:350px;">
+            <creattie-embed
+              src="/creattie/custom-trackers.json"
+              delay="1"
+              speed="100"
+              frame_rate="24"
+              trigger="loop"
+              style="width:600px;height:350px;background-color: ">
+            </creattie-embed>
           </div>
+          <script is:inline src="https://creattie.com/js/embed.js?id=3f6954fde297cd31b441"></script>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div class="order-2 lg:order-1 bg-gradient-to-br from-tertiary/10 to-secondary/10 rounded-3xl p-8 h-96 flex items-center justify-center">
-            <div class="text-6xl">🤖</div>
+          <div class="order-2 lg:order-1 bg-gradient-to-br from-tertiary/10 to-secondary/10 rounded-3xl p-8 flex items-center justify-center" style="min-height:350px;">
+            <creattie-embed
+              src="/creattie/ai-insights.json"
+              delay="1"
+              speed="100"
+              frame_rate="24"
+              trigger="loop"
+              style="width:600px;height:350px;background-color: ">
+            </creattie-embed>
           </div>
+          <script is:inline src="https://creattie.com/js/embed.js?id=3f6954fde297cd31b441"></script>
           <div class="order-1 lg:order-2">
             <div class="inline-block px-4 py-1 bg-tertiary/10 dark:bg-tertiary-dark/10 text-tertiary dark:text-tertiary-dark rounded-full text-sm font-medium mb-4">
               AI-Powered
             </div>
             <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">Intelligent Insights</h2>
             <p class="text-lg text-gray-600 dark:text-gray-400 mb-6">
-              Built-in AI analyzes your tracking data to provide personalized insights, identify patterns, and offer actionable recommendations. Get help understanding your metrics and making data-driven decisions.
+              Built-in AI analyzes your tracking data to provide personalized insights, identify patterns, and offer actionable recommendations. Create trackers, set up reminders, and build charts using natural language conversation.
             </p>
             <ul class="space-y-3">
               <li class="flex items-start gap-3">
                 <svg class="w-6 h-6 text-tertiary dark:text-tertiary-dark flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
                 </svg>
-                <span>Pattern recognition and trend analysis</span>
+                <span>Create complete trackers by chatting: "Create a blood pressure tracker"</span>
               </li>
               <li class="flex items-start gap-3">
                 <svg class="w-6 h-6 text-tertiary dark:text-tertiary-dark flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
                 </svg>
-                <span>Personalized suggestions based on your data</span>
+                <span>Set up reminders conversationally with natural language</span>
               </li>
               <li class="flex items-start gap-3">
                 <svg class="w-6 h-6 text-tertiary dark:text-tertiary-dark flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
                 </svg>
-                <span>Interactive AI chat for questions about your metrics</span>
+                <span>Generate charts instantly: "Show me a bar chart of my workouts"</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-6 h-6 text-tertiary dark:text-tertiary-dark flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span>Pattern recognition and personalized suggestions</span>
               </li>
             </ul>
           </div>
@@ -90,7 +112,7 @@ import Layout from '../layouts/Layout.astro';
             </div>
             <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">Your Data, Your Device</h2>
             <p class="text-lg text-gray-600 dark:text-gray-400 mb-6">
-              Trackly is designed with privacy as a core principle. All your tracking data is stored locally on your device using SQLite. No accounts required, no data sent to servers, complete offline functionality.
+              Trackly is designed with privacy as a core principle. All your tracking data is stored locally on your device using SQLite. No accounts required, no data sent to servers, complete offline functionality with comprehensive backup and export options.
             </p>
             <ul class="space-y-3">
               <li class="flex items-start gap-3">
@@ -103,18 +125,226 @@ import Layout from '../layouts/Layout.astro';
                 <svg class="w-6 h-6 text-secondary dark:text-secondary-dark flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
                 </svg>
-                <span>Password protection with encryption</span>
+                <span>Automatic encrypted backups (daily, weekly, or monthly)</span>
               </li>
               <li class="flex items-start gap-3">
                 <svg class="w-6 h-6 text-secondary dark:text-secondary-dark flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
                 </svg>
-                <span>Export your data anytime</span>
+                <span>Export tracker data as CSV to share with your doctor</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-6 h-6 text-secondary dark:text-secondary-dark flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span>Complete data portability with ZIP export (includes photos)</span>
               </li>
             </ul>
           </div>
-          <div class="bg-gradient-to-br from-secondary/10 to-primary/10 rounded-3xl p-8 h-96 flex items-center justify-center">
-            <div class="text-6xl">🔒</div>
+          <div class="bg-gradient-to-br from-secondary/10 to-primary/10 rounded-3xl p-8 flex items-center justify-center" style="min-height:350px;">
+            <creattie-embed
+              src="/creattie/privacy-security.json"
+              delay="1"
+              speed="100"
+              frame_rate="24"
+              trigger="loop"
+              style="width:600px;height:350px;background-color: ">
+            </creattie-embed>
+          </div>
+          <script is:inline src="https://creattie.com/js/embed.js?id=3f6954fde297cd31b441"></script>
+        </div>
+
+        <!-- Smart Reminders Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div class="order-2 lg:order-1 bg-gradient-to-br from-primary/10 to-secondary/10 rounded-3xl p-8 flex items-center justify-center" style="min-height:350px;">
+            <creattie-embed
+              src="/creattie/reminder.json"
+              delay="1"
+              speed="100"
+              frame_rate="24"
+              trigger="loop"
+              style="width:600px;height:350px;background-color: ">
+            </creattie-embed>
+          </div>
+          <div class="order-1 lg:order-2">
+            <div class="inline-block px-4 py-1 bg-primary/10 dark:bg-primary-dark/10 text-primary dark:text-primary-dark rounded-full text-sm font-medium mb-4">
+              Stay Consistent
+            </div>
+            <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">Smart Reminders</h2>
+            <p class="text-lg text-gray-600 dark:text-gray-400 mb-6">
+              Build tracking habits with our extensive reminder system. Choose from 5 different reminder types to match your schedule perfectly, with support for everything from simple daily reminders to advanced cron expressions.
+            </p>
+            <ul class="space-y-3">
+              <li class="flex items-start gap-3">
+                <svg class="w-6 h-6 text-primary dark:text-primary-dark flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span><strong>Daily Schedule:</strong> Same time every day with custom days of week</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-6 h-6 text-primary dark:text-primary-dark flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span><strong>Multiple Times:</strong> Several reminders throughout the day (e.g., 8 AM, 12 PM, 6 PM)</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-6 h-6 text-primary dark:text-primary-dark flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span><strong>Interval-Based:</strong> Every X hours/days (perfect for medications)</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-6 h-6 text-primary dark:text-primary-dark flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span><strong>One-Time & Advanced:</strong> Single reminders or custom cron schedules</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-6 h-6 text-primary dark:text-primary-dark flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span>Snooze options, custom sounds, and works even in battery saver mode</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Parameter Types Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <div class="inline-block px-4 py-1 bg-tertiary/10 dark:bg-tertiary-dark/10 text-tertiary dark:text-tertiary-dark rounded-full text-sm font-medium mb-4">
+              Flexible Data
+            </div>
+            <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">21+ Parameter Types</h2>
+            <p class="text-lg text-gray-600 dark:text-gray-400 mb-6">
+              Track any type of data with our comprehensive parameter system. From simple numbers to GPS coordinates, photos to stopwatches, we've got you covered.
+            </p>
+            <div class="grid grid-cols-2 gap-3 text-sm">
+              <div class="flex items-center gap-2">
+                <span class="text-tertiary dark:text-tertiary-dark">✓</span>
+                <span>Free Text & Text Area</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-tertiary dark:text-tertiary-dark">✓</span>
+                <span>Number & Counter</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-tertiary dark:text-tertiary-dark">✓</span>
+                <span>Date & Time</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-tertiary dark:text-tertiary-dark">✓</span>
+                <span>Duration & Stopwatch</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-tertiary dark:text-tertiary-dark">✓</span>
+                <span>Slider & Rating Bar</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-tertiary dark:text-tertiary-dark">✓</span>
+                <span>Checkbox & Toggle</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-tertiary dark:text-tertiary-dark">✓</span>
+                <span>List & Multi-Select</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-tertiary dark:text-tertiary-dark">✓</span>
+                <span>Checklist</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-tertiary dark:text-tertiary-dark">✓</span>
+                <span>Photo (Camera/Gallery)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-tertiary dark:text-tertiary-dark">✓</span>
+                <span>Location (GPS)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-tertiary dark:text-tertiary-dark">✓</span>
+                <span>Audio Recording</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-tertiary dark:text-tertiary-dark">✓</span>
+                <span>File Attachment</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-tertiary dark:text-tertiary-dark">✓</span>
+                <span>Sketch/Drawing</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-tertiary dark:text-tertiary-dark">✓</span>
+                <span>Calculated Field</span>
+              </div>
+            </div>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mt-4">
+              Mix and match any combination to create the perfect tracker for your needs.
+            </p>
+          </div>
+          <div class="bg-gradient-to-br from-tertiary/10 to-primary/10 rounded-3xl p-8 flex items-center justify-center" style="min-height:350px;">
+            <creattie-embed
+              src="/creattie/parameters.json"
+              delay="1"
+              speed="100"
+              frame_rate="24"
+              trigger="loop"
+              style="width:600px;height:350px;background-color: ">
+            </creattie-embed>
+          </div>
+        </div>
+
+        <!-- Advanced Charting Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div class="order-2 lg:order-1 bg-gradient-to-br from-secondary/10 to-tertiary/10 rounded-3xl p-8 flex items-center justify-center" style="min-height:350px;">
+            <creattie-embed
+              src="/creattie/charts.json"
+              delay="1"
+              speed="100"
+              frame_rate="24"
+              trigger="loop"
+              style="width:600px;height:350px;background-color: ">
+            </creattie-embed>
+          </div>
+          <div class="order-1 lg:order-2">
+            <div class="inline-block px-4 py-1 bg-secondary/10 dark:bg-secondary-dark/10 text-secondary dark:text-secondary-dark rounded-full text-sm font-medium mb-4">
+              Visualize Everything
+            </div>
+            <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">8 Chart Types</h2>
+            <p class="text-lg text-gray-600 dark:text-gray-400 mb-6">
+              Visualize your data with professional charts and extensive customization options. Create charts manually or ask the AI to generate them instantly.
+            </p>
+            <ul class="space-y-3">
+              <li class="flex items-start gap-3">
+                <svg class="w-6 h-6 text-secondary dark:text-secondary-dark flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span>Line, Bar, Area, Pie, Scatter, and more chart types</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-6 h-6 text-secondary dark:text-secondary-dark flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span>Time grouping: Hourly, Daily, Weekly, Monthly, Yearly</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-6 h-6 text-secondary dark:text-secondary-dark flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span>Aggregation: Count, Sum, Average, Min, Max, Median, and more</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-6 h-6 text-secondary dark:text-secondary-dark flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span>Advanced customization: Grid, legends, animations, colors, axis labels</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-6 h-6 text-secondary dark:text-secondary-dark flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span>Touch interaction with tooltips on tap</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
@@ -123,18 +353,26 @@ import Layout from '../layouts/Layout.astro';
         <h2 class="font-display text-3xl md:text-4xl font-bold text-center mb-12">More Features</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div class="card">
-            <div class="text-3xl mb-3">📈</div>
-            <h3 class="font-semibold text-lg mb-2">Visual Analytics</h3>
+            <div class="text-3xl mb-3">📋</div>
+            <h3 class="font-semibold text-lg mb-2">35+ Templates</h3>
             <p class="text-gray-600 dark:text-gray-400 text-sm">
-              Beautiful charts and graphs to visualize your progress over time.
+              Prebuilt trackers for Health, Medical, Fitness, Wellness, Lifestyle, Productivity, and Finance.
             </p>
           </div>
           
           <div class="card">
-            <div class="text-3xl mb-3">🔔</div>
-            <h3 class="font-semibold text-lg mb-2">Smart Reminders</h3>
+            <div class="text-3xl mb-3">👥</div>
+            <h3 class="font-semibold text-lg mb-2">Multi-User Profiles</h3>
             <p class="text-gray-600 dark:text-gray-400 text-sm">
-              Set custom reminders to stay on track with your metrics.
+              Create separate profiles for family members with isolated data and settings.
+            </p>
+          </div>
+          
+          <div class="card">
+            <div class="text-3xl mb-3">🔍</div>
+            <h3 class="font-semibold text-lg mb-2">Full-Text Search</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm">
+              Search across all your entries instantly to find exactly what you need.
             </p>
           </div>
           
@@ -142,7 +380,7 @@ import Layout from '../layouts/Layout.astro';
             <div class="text-3xl mb-3">📸</div>
             <h3 class="font-semibold text-lg mb-2">Photo Tracking</h3>
             <p class="text-gray-600 dark:text-gray-400 text-sm">
-              Add photos to your entries for visual progress tracking.
+              Capture progress photos with camera or gallery, with full-screen viewer support.
             </p>
           </div>
           
@@ -150,23 +388,63 @@ import Layout from '../layouts/Layout.astro';
             <div class="text-3xl mb-3">🎨</div>
             <h3 class="font-semibold text-lg mb-2">Material Design 3</h3>
             <p class="text-gray-600 dark:text-gray-400 text-sm">
-              Modern, beautiful interface with dynamic color theming.
+              Modern, beautiful interface with dynamic color theming and automatic dark mode.
             </p>
           </div>
           
           <div class="card">
             <div class="text-3xl mb-3">💾</div>
-            <h3 class="font-semibold text-lg mb-2">Import/Export</h3>
+            <h3 class="font-semibold text-lg mb-2">Comprehensive Backup</h3>
             <p class="text-gray-600 dark:text-gray-400 text-sm">
-              Backup and restore your data with easy import/export options.
+              Automatic encrypted backups, CSV export for doctors, and complete ZIP portability.
             </p>
           </div>
-          
+
+          <div class="card">
+            <div class="text-3xl mb-3">🔔</div>
+            <h3 class="font-semibold text-lg mb-2">Notification Center</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm">
+              In-app dashboard for all notifications with filters, mark as read, and delete options.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="text-3xl mb-3">📱</div>
+            <h3 class="font-semibold text-lg mb-2">Haptic Feedback</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm">
+              Context-aware vibrations for taps, actions, and confirmations enhance the experience.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="text-3xl mb-3">📜</div>
+            <h3 class="font-semibold text-lg mb-2">Activity Log</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm">
+              Browse, search, and edit your complete entry history with powerful filters.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="text-3xl mb-3">✈️</div>
+            <h3 class="font-semibold text-lg mb-2">Offline-First</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm">
+              Works completely without internet. All features available offline, always.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="text-3xl mb-3">🎯</div>
+            <h3 class="font-semibold text-lg mb-2">Custom Icons & Colors</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm">
+              Personalize every tracker with emoji icons and custom colors for easy identification.
+            </p>
+          </div>
+
           <div class="card">
             <div class="text-3xl mb-3">🌙</div>
-            <h3 class="font-semibold text-lg mb-2">Dark Mode</h3>
+            <h3 class="font-semibold text-lg mb-2">Automatic Dark Mode</h3>
             <p class="text-gray-600 dark:text-gray-400 text-sm">
-              Automatic dark mode support for comfortable viewing anytime.
+              Beautiful dark theme that follows system settings for comfortable viewing anytime.
             </p>
           </div>
         </div>
