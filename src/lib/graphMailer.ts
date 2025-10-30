@@ -37,7 +37,6 @@ interface SendContactMailOptions {
   text: string;
   html: string;
   to: MailRecipient;
-  cc?: MailRecipient[];
   replyTo?: MailRecipient;
   saveToSentItems?: boolean;
 }
@@ -47,7 +46,6 @@ export const sendContactMail = async ({
   text,
   html,
   to,
-  cc,
   replyTo,
   saveToSentItems = true,
 }: SendContactMailOptions) => {
@@ -64,7 +62,6 @@ export const sendContactMail = async ({
       },
       bodyPreview: text.slice(0, 300),
       toRecipients: [{ emailAddress: toGraphRecipient(to) }],
-      ccRecipients: cc?.map((recipient) => ({ emailAddress: toGraphRecipient(recipient) })),
       replyTo: replyTo ? [{ emailAddress: toGraphRecipient(replyTo) }] : undefined,
     },
     saveToSentItems,

@@ -1,5 +1,9 @@
 import type { APIRoute } from 'astro';
-import { getMissingGraphEnv, isGraphMailerReady, sendContactMail } from '../../lib/graphMailer';
+import {
+  getMissingGraphEnv,
+  isGraphMailerReady,
+  sendContactMail,
+} from '../../lib/graphMailer';
 
 const ENQUIRY_LABELS: Record<string, string> = {
   general: 'General enquiry',
@@ -9,8 +13,6 @@ const ENQUIRY_LABELS: Record<string, string> = {
   'bug-report': 'Bug report',
   partnership: 'Partnership opportunity',
 };
-
-const RECAPTCHA_MIN_SCORE = 0.5;
 
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (char) => {
@@ -55,7 +57,6 @@ export const POST: APIRoute = async ({ request }) => {
     const company = String(data.get('company') ?? '').trim();
     const enquiryType = String(data.get('enquiryType') ?? '').trim();
     const message = String(data.get('message') ?? '').trim();
-    const recaptchaToken = String(data.get('recaptchaToken') ?? '').trim();
 
     if (!fullName || !email || !enquiryType || !message) {
       const errs = [];
@@ -67,42 +68,8 @@ export const POST: APIRoute = async ({ request }) => {
       return wantsJSON ? sendJSON(400, { ok: false, message: msg }) : redirectResponse(request, '?error=missing');
     }
 
-    const recaptchaSecret = import.meta.env.RECAPTCHA_SECRET_KEY;
-    if (!recaptchaSecret) {
-      console.warn('[contact] Missing RECAPTCHA_SECRET_KEY environment variable.');
-      const message = 'Email service temporarily unavailable.';
-      return wantsJSON ? sendJSON(503, { ok: false, message }) : redirectResponse(request, '?error=unavailable');
-    }
-
-    if (!recaptchaToken) {
-      return wantsJSON
-        ? sendJSON(400, { ok: false, message: 'reCAPTCHA verification failed.' })
-        : redirectResponse(request, '?error=bot');
-    }
-
-    const recaptchaOutcome = await verifyRecaptcha({
-      secret: recaptchaSecret,
-      token: recaptchaToken,
-      remoteIp: getClientIp(request),
-    });
-
-    if (!recaptchaOutcome.success || (recaptchaOutcome.action && recaptchaOutcome.action !== 'contact')) {
-      console.warn('[contact] reCAPTCHA rejected submission', recaptchaOutcome);
-      return wantsJSON
-        ? sendJSON(400, { ok: false, message: 'reCAPTCHA verification failed.' })
-        : redirectResponse(request, '?error=bot');
-    }
-
-    if (typeof recaptchaOutcome.score === 'number' && recaptchaOutcome.score < RECAPTCHA_MIN_SCORE) {
-      console.warn('[contact] reCAPTCHA score too low', recaptchaOutcome);
-      return wantsJSON
-        ? sendJSON(400, { ok: false, message: 'reCAPTCHA verification failed.' })
-        : redirectResponse(request, '?error=bot');
-    }
-
     const label = ENQUIRY_LABELS[enquiryType] ?? enquiryType;
     const toAddress = import.meta.env.MS_NOTIFY_TO ?? import.meta.env.MS_SENDER_UPN!;
-    const subjectName = (fullName || email).replace(/[\r\n]+/g, ' ').trim() || email;
 
     const plainBody = [
       `Name: ${fullName}`,
@@ -126,18 +93,12 @@ export const POST: APIRoute = async ({ request }) => {
     const replyToName = fullName || undefined;
 
     await sendContactMail({
-      subject: `Trackly contact form submission from ${subjectName}`,
+      subject: `New Trackly contact: ${label}`,
       text: plainBody,
       html: htmlBody,
       to: {
         address: toAddress,
       },
-      cc: [
-        {
-          address: email,
-          name: replyToName,
-        },
-      ],
       replyTo: {
         address: email,
         name: replyToName,
@@ -155,55 +116,3 @@ export const POST: APIRoute = async ({ request }) => {
 
 const redirectResponse = (request: Request, suffix: string) =>
   Response.redirect(new URL(`/contact${suffix}`, request.url).toString(), 303);
-
-const getClientIp = (request: Request) => {
-  const forwarded = request.headers.get('x-forwarded-for');
-  if (forwarded) {
-    const [first] = forwarded.split(',');
-    if (first) {
-      return first.trim();
-    }
-  }
-  return request.headers.get('x-real-ip') ?? undefined;
-};
-
-interface RecaptchaVerificationResult {
-  success: boolean;
-  score?: number;
-  action?: string;
-  challenge_ts?: string;
-  hostname?: string;
-  'error-codes'?: string[];
-}
-
-const verifyRecaptcha = async ({
-  secret,
-  token,
-  remoteIp,
-}: {
-  secret: string;
-  token: string;
-  remoteIp?: string;
-}): Promise<RecaptchaVerificationResult> => {
-  const params = new URLSearchParams({
-    secret,
-    response: token,
-  });
-  if (remoteIp) {
-    params.append('remoteip', remoteIp);
-  }
-
-  const response = await fetch('https://www.google.com/recaptcha/api/siteverify', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/x-www-form-urlencoded',
-    },
-    body: params.toString(),
-  });
-
-  if (!response.ok) {
-    throw new Error(`reCAPTCHA verification failed with status ${response.status}`);
-  }
-
-  return (await response.json()) as RecaptchaVerificationResult;
-};
