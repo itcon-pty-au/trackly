@@ -10,15 +10,12 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@azure/identity": "^4.4.0",
     "@astrojs/tailwind": "^5.1.2",
-    "@microsoft/microsoft-graph-client": "^3.0.7",
     "astro": "^5.14.4",
     "tailwindcss": "^3.4.17"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
-    "@astrojs/node": "^9.5.0",
     "typescript": "^5.7.3"
   }
 }
