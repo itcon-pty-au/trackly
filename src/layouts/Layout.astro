@@ -161,5 +161,26 @@ const { title, description = 'Trackly - Your flexible metrics tracking companion
     
     <!-- Creattie Animation Library -->
     <script is:inline src="https://creattie.com/js/embed.js?id=3f6954fde297cd31b441"></script>
+
+    <!-- Replain chat widget -->
+    <script>
+      (() => {
+        const w = window as typeof window & {
+          replainSettings?: { id: string };
+        };
+        w.replainSettings = { id: '9f96ab86-6896-4231-b377-91d181b80489' };
+
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://widget.replain.cc/dist/client.js';
+
+        const firstScript = document.getElementsByTagName('script')[0];
+        if (firstScript?.parentNode) {
+          firstScript.parentNode.insertBefore(script, firstScript);
+        } else {
+          document.head.appendChild(script);
+        }
+      })();
+    </script>
   </body>
 </html>

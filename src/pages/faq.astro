@@ -5,61 +5,213 @@ import Layout from '../layouts/Layout.astro';
 <Layout title="FAQ - Trackly" description="Frequently asked questions about Trackly - Your flexible metrics tracking companion">
   <section class="section-padding">
     <div class="container">
-      <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-12">
-          <h1 class="font-display text-5xl md:text-6xl font-bold mb-6">Frequently Asked Questions</h1>
-          <p class="text-xl text-gray-600 dark:text-gray-400">
-            Find answers to common questions about Trackly
-          </p>
-        </div>
-
-        <!-- Search Box -->
-        <div class="mb-8">
-          <div class="relative">
-            <input
-              type="text"
-              id="faq-search"
-              placeholder="Search FAQs..."
-              class="w-full px-4 py-3 pl-12 rounded-xl border-2 border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 focus:border-[#6750A4] dark:focus:border-[#D0BCFF] focus:outline-none transition-colors"
-            />
-            <svg class="w-5 h-5 absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-            </svg>
+      <div class="grid gap-12 lg:grid-cols-[280px_1fr] lg:items-start">
+        <aside class="order-2 space-y-8 lg:order-1 lg:sticky lg:top-32">
+          <div
+            id="faq-nav-wrapper"
+            class="rounded-2xl border border-gray-200/70 bg-white/80 p-6 shadow-lg backdrop-blur-sm dark:border-gray-800/70 dark:bg-gray-900/80"
+          >
+            <p class="text-sm font-semibold uppercase tracking-widest text-[#6750A4] dark:text-[#D0BCFF]">Browse Topics</p>
+            <nav id="faq-nav" class="mt-4" aria-label="FAQ categories">
+              <ul class="space-y-2">
+                <li data-nav-item="general-questions">
+                  <button
+                    type="button"
+                    class="faq-nav-link flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-200 dark:hover:bg-gray-800"
+                    data-category-target="general-questions"
+                  >
+                    <span>General Questions</span>
+                    <span class="faq-nav-count inline-flex h-7 min-w-[2rem] items-center justify-center rounded-full bg-[#6750A4]/10 text-xs font-semibold text-[#6750A4] dark:bg-[#D0BCFF]/10 dark:text-[#D0BCFF]">0</span>
+                  </button>
+                </li>
+                <li data-nav-item="custom-trackers">
+                  <button
+                    type="button"
+                    class="faq-nav-link flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-200 dark:hover:bg-gray-800"
+                    data-category-target="custom-trackers"
+                  >
+                    <span>Custom Trackers</span>
+                    <span class="faq-nav-count inline-flex h-7 min-w-[2rem] items-center justify-center rounded-full bg-[#6750A4]/10 text-xs font-semibold text-[#6750A4] dark:bg-[#D0BCFF]/10 dark:text-[#D0BCFF]">0</span>
+                  </button>
+                </li>
+                <li data-nav-item="ai-features">
+                  <button
+                    type="button"
+                    class="faq-nav-link flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-200 dark:hover:bg-gray-800"
+                    data-category-target="ai-features"
+                  >
+                    <span>AI Features</span>
+                    <span class="faq-nav-count inline-flex h-7 min-w-[2rem] items-center justify-center rounded-full bg-[#6750A4]/10 text-xs font-semibold text-[#6750A4] dark:bg-[#D0BCFF]/10 dark:text-[#D0BCFF]">0</span>
+                  </button>
+                </li>
+                <li data-nav-item="data-management">
+                  <button
+                    type="button"
+                    class="faq-nav-link flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-200 dark:hover:bg-gray-800"
+                    data-category-target="data-management"
+                  >
+                    <span>Data Management</span>
+                    <span class="faq-nav-count inline-flex h-7 min-w-[2rem] items-center justify-center rounded-full bg-[#6750A4]/10 text-xs font-semibold text-[#6750A4] dark:bg-[#D0BCFF]/10 dark:text-[#D0BCFF]">0</span>
+                  </button>
+                </li>
+                <li data-nav-item="templates-sharing">
+                  <button
+                    type="button"
+                    class="faq-nav-link flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-200 dark:hover:bg-gray-800"
+                    data-category-target="templates-sharing"
+                  >
+                    <span>Templates &amp; Sharing</span>
+                    <span class="faq-nav-count inline-flex h-7 min-w-[2rem] items-center justify-center rounded-full bg-[#6750A4]/10 text-xs font-semibold text-[#6750A4] dark:bg-[#D0BCFF]/10 dark:text-[#D0BCFF]">0</span>
+                  </button>
+                </li>
+                <li data-nav-item="premium-features">
+                  <button
+                    type="button"
+                    class="faq-nav-link flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-200 dark:hover:bg-gray-800"
+                    data-category-target="premium-features"
+                  >
+                    <span>Premium Features</span>
+                    <span class="faq-nav-count inline-flex h-7 min-w-[2rem] items-center justify-center rounded-full bg-[#6750A4]/10 text-xs font-semibold text-[#6750A4] dark:bg-[#D0BCFF]/10 dark:text-[#D0BCFF]">0</span>
+                  </button>
+                </li>
+                <li data-nav-item="reminders-notifications">
+                  <button
+                    type="button"
+                    class="faq-nav-link flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-200 dark:hover:bg-gray-800"
+                    data-category-target="reminders-notifications"
+                  >
+                    <span>Reminders &amp; Notifications</span>
+                    <span class="faq-nav-count inline-flex h-7 min-w-[2rem] items-center justify-center rounded-full bg-[#6750A4]/10 text-xs font-semibold text-[#6750A4] dark:bg-[#D0BCFF]/10 dark:text-[#D0BCFF]">0</span>
+                  </button>
+                </li>
+                <li data-nav-item="data-analysis-insights">
+                  <button
+                    type="button"
+                    class="faq-nav-link flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-200 dark:hover:bg-gray-800"
+                    data-category-target="data-analysis-insights"
+                  >
+                    <span>Data Analysis &amp; Insights</span>
+                    <span class="faq-nav-count inline-flex h-7 min-w-[2rem] items-center justify-center rounded-full bg-[#6750A4]/10 text-xs font-semibold text-[#6750A4] dark:bg-[#D0BCFF]/10 dark:text-[#D0BCFF]">0</span>
+                  </button>
+                </li>
+                <li data-nav-item="privacy-security">
+                  <button
+                    type="button"
+                    class="faq-nav-link flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-200 dark:hover:bg-gray-800"
+                    data-category-target="privacy-security"
+                  >
+                    <span>Privacy &amp; Security</span>
+                    <span class="faq-nav-count inline-flex h-7 min-w-[2rem] items-center justify-center rounded-full bg-[#6750A4]/10 text-xs font-semibold text-[#6750A4] dark:bg-[#D0BCFF]/10 dark:text-[#D0BCFF]">0</span>
+                  </button>
+                </li>
+                <li data-nav-item="technical-support">
+                  <button
+                    type="button"
+                    class="faq-nav-link flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-200 dark:hover:bg-gray-800"
+                    data-category-target="technical-support"
+                  >
+                    <span>Technical Support</span>
+                    <span class="faq-nav-count inline-flex h-7 min-w-[2rem] items-center justify-center rounded-full bg-[#6750A4]/10 text-xs font-semibold text-[#6750A4] dark:bg-[#D0BCFF]/10 dark:text-[#D0BCFF]">0</span>
+                  </button>
+                </li>
+              </ul>
+            </nav>
           </div>
-          <p id="search-results-count" class="text-sm text-gray-500 dark:text-gray-400 mt-2 hidden">
-            Showing <span id="results-count">0</span> result(s)
-          </p>
-        </div>
+          <div class="rounded-2xl border border-dashed border-gray-300 bg-white/70 p-6 shadow-lg backdrop-blur-sm dark:border-gray-700 dark:bg-gray-900/70">
+            <h3 class="font-display text-xl font-semibold text-gray-900 dark:text-white">Still need help?</h3>
+            <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">
+              Our support chatbot is on the way. Until then, explore these resources while we finish up the experience.
+            </p>
+            <div class="mt-5 space-y-3">
+              <span
+                class="flex items-center justify-center gap-2 rounded-xl border border-[#6750A4]/40 bg-white px-4 py-3 text-xs font-semibold uppercase tracking-wide text-[#6750A4] dark:border-[#D0BCFF]/40 dark:bg-gray-900 dark:text-[#D0BCFF]"
+              >
+                Chat assistant coming soon
+              </span>
+              <a
+                class="flex items-center justify-center gap-2 rounded-xl border border-[#6750A4]/30 bg-white px-4 py-3 text-sm font-semibold text-[#6750A4] transition hover:bg-[#6750A4]/10 dark:border-[#D0BCFF]/30 dark:bg-gray-900 dark:text-[#D0BCFF] dark:hover:bg-[#D0BCFF]/10"
+                href="/templates"
+              >
+                Browse templates
+              </a>
+            </div>
+          </div>
+        </aside>
 
-        <!-- FAQ Items -->
-        <div id="faq-container" class="space-y-4">
+        <div class="order-1 space-y-12 lg:order-2">
+          <div class="relative overflow-hidden rounded-3xl border border-gray-200/70 bg-gradient-to-br from-white via-white to-white/40 p-10 shadow-xl dark:border-gray-800/70 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900/30">
+            <div class="absolute -top-20 -right-16 h-56 w-56 rounded-full bg-[#6750A4]/20 blur-3xl"></div>
+            <div class="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#D0BCFF]/10 blur-3xl"></div>
+            <div class="relative z-10">
+              <p class="text-sm font-semibold uppercase tracking-widest text-[#6750A4] dark:text-[#D0BCFF]">Support Center</p>
+              <h1 class="mt-4 font-display text-4xl font-bold text-gray-900 md:text-5xl dark:text-white">
+                Frequently Asked Questions
+              </h1>
+              <p class="mt-4 text-lg text-gray-600 dark:text-gray-300">
+                Find answers fast or browse by topic—Trackly has walkthroughs, best practices, and tips ready for you.
+              </p>
+              <div class="mt-8">
+                <div class="faq-search relative overflow-hidden rounded-2xl border border-gray-200/80 bg-white/80 shadow-lg backdrop-blur-sm dark:border-gray-800/80 dark:bg-gray-950/80">
+                  <div class="px-5 py-5">
+                    <label class="sr-only" for="faq-search">Search FAQs</label>
+                    <div class="relative">
+                      <input
+                        type="text"
+                        id="faq-search"
+                        placeholder="Search FAQs..."
+                        class="w-full rounded-xl border border-gray-200 bg-white px-5 py-3 pl-12 text-base text-gray-900 shadow-sm transition focus:border-[#6750A4] focus:outline-none focus:ring-2 focus:ring-[#6750A4]/30 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-100 dark:focus:border-[#D0BCFF] dark:focus:ring-[#D0BCFF]/30"
+                      />
+                      <svg
+                        class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                      </svg>
+                    </div>
+                    <p id="search-results-count" class="mt-3 text-xs text-gray-500 dark:text-gray-400 hidden">
+                      Showing <span id="results-count">0</span> result(s)
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Items -->
+          <div id="faq-container" class="space-y-8">
           
           <!-- General Questions -->
-          <div class="faq-category">
-            <h2 class="font-display text-2xl font-bold mb-4 text-[#6750A4] dark:text-[#D0BCFF]">General Questions</h2>
+          <section
+            id="general-questions"
+            class="faq-category space-y-4 border-t border-gray-100 pt-8 scroll-mt-24 lg:scroll-mt-32 first:border-t-0 first:pt-0 dark:border-gray-800"
+            data-category="general-questions"
+          >
+            <h2 class="font-display text-3xl font-bold text-[#6750A4] dark:text-[#D0BCFF]">General Questions</h2>
             
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">What is Trackly?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   Trackly is a flexible, AI-powered metrics tracking Android app that works like a CMS for your personal data. Unlike rigid pre-built tracking apps, Trackly lets you create unlimited custom trackers with your own custom fields. Track anything from health metrics to reading progress, workout routines to plant growth - all with the exact parameters you need.
                 </p>
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">Is Trackly free?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300 mb-3">
                   Yes! Trackly is free to use with ALL features included. The free tier includes:
                 </p>
@@ -80,47 +232,51 @@ import Layout from '../layouts/Layout.astro';
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">What platforms does Trackly support?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   Trackly is currently available for Android devices running Android 8.0 (Oreo) or higher. Support for iOS and web platforms is planned for future releases.
                 </p>
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">Do I need an internet connection to use Trackly?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   No! Trackly works completely offline. All your data is stored locally on your device using SQLite. You only need internet for AI features like chat insights and generating tracker recommendations. All core tracking functionality works without any internet connection.
                 </p>
               </div>
             </div>
-          </div>
+          </section>
 
           <!-- Custom Trackers -->
-          <div class="faq-category">
-            <h2 class="font-display text-2xl font-bold mb-4 mt-8 text-[#6750A4] dark:text-[#D0BCFF]">Custom Trackers</h2>
+          <section
+            id="custom-trackers"
+            class="faq-category space-y-4 border-t border-gray-100 pt-8 scroll-mt-24 lg:scroll-mt-32 dark:border-gray-800"
+            data-category="custom-trackers"
+          >
+            <h2 class="font-display text-3xl font-bold text-[#6750A4] dark:text-[#D0BCFF]">Custom Trackers</h2>
             
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">How do I create a custom tracker?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300 mb-3">
                   Creating a custom tracker is easy:
                 </p>
@@ -135,14 +291,14 @@ import Layout from '../layouts/Layout.astro';
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">What types of parameters can I add to a tracker?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300 mb-3">
                   Trackly supports 10 different parameter types to fit any tracking need:
                 </p>
@@ -161,14 +317,14 @@ import Layout from '../layouts/Layout.astro';
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">Can I edit or delete a tracker after creating it?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300 mb-3">
                   Yes! You have full control over your trackers:
                 </p>
@@ -188,33 +344,37 @@ import Layout from '../layouts/Layout.astro';
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">How many trackers can I create?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   There's no limit! You can create unlimited trackers and log unlimited entries. Trackly is designed to grow with your tracking needs, whether you're tracking 2 things or 200.
                 </p>
               </div>
             </div>
-          </div>
+          </section>
 
           <!-- AI Features -->
-          <div class="faq-category">
-            <h2 class="font-display text-2xl font-bold mb-4 mt-8 text-[#6750A4] dark:text-[#D0BCFF]">AI Features</h2>
+          <section
+            id="ai-features"
+            class="faq-category space-y-4 border-t border-gray-100 pt-8 scroll-mt-24 lg:scroll-mt-32 dark:border-gray-800"
+            data-category="ai-features"
+          >
+            <h2 class="font-display text-3xl font-bold text-[#6750A4] dark:text-[#D0BCFF]">AI Features</h2>
             
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">What can the AI assistant do?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300 mb-3">
                   Trackly's AI assistant is your personal data analyst and tracking companion. It can:
                 </p>
@@ -232,56 +392,56 @@ import Layout from '../layouts/Layout.astro';
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">Is my data used to train AI models?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   No, absolutely not. Your tracking data is never used to train AI models. When you use AI features, your data is sent securely to process your request and then immediately discarded. We respect your privacy and never store or use your personal tracking data beyond providing you with insights.
                 </p>
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">Can I customize the AI assistant's personality?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   Yes! You can customize how the AI assistant communicates with you. Choose from different personality presets (Professional, Friendly, Motivational, etc.) or create your own custom personality by defining the tone, style, and approach you prefer.
                 </p>
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">Do AI features work offline?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   No, AI features require an internet connection to function. However, all your core tracking functionality works completely offline. You can continue to log entries, view your data, and use all non-AI features without internet.
                 </p>
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">What chart types are available?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300 mb-3">
                   Trackly offers 8 different chart types for visualizing your data:
                 </p>
@@ -300,109 +460,117 @@ import Layout from '../layouts/Layout.astro';
                 </p>
               </div>
             </div>
-          </div>
+          </section>
 
           <!-- Data Management -->
-          <div class="faq-category">
-            <h2 class="font-display text-2xl font-bold mb-4 mt-8 text-[#6750A4] dark:text-[#D0BCFF]">Data Management</h2>
+          <section
+            id="data-management"
+            class="faq-category space-y-4 border-t border-gray-100 pt-8 scroll-mt-24 lg:scroll-mt-32 dark:border-gray-800"
+            data-category="data-management"
+          >
+            <h2 class="font-display text-3xl font-bold text-[#6750A4] dark:text-[#D0BCFF]">Data Management</h2>
             
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">Where is my data stored?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   All your data is stored locally on your Android device using SQLite database. Nothing is stored in the cloud unless you explicitly create a backup. This means you have complete control over your data and can use Trackly entirely offline.
                 </p>
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">Can I backup my data?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   Yes! Trackly includes comprehensive backup and restore features. You can create a complete backup of all your trackers, entries, and settings as a JSON file. Save this file to your device storage, cloud storage (Google Drive, Dropbox), or any location you prefer. You can restore from a backup at any time.
                 </p>
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">Can I export my data?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   Absolutely! You can export your data in multiple formats including CSV (for spreadsheets) and JSON (for programmatic access). Export individual trackers or all your data at once. This ensures you always have access to your data and can analyze it with external tools if needed.
                 </p>
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">Can I import data from other apps?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   Yes! Trackly supports importing data from CSV files. If you have data from another tracking app, export it as CSV and import it into Trackly. The import wizard will guide you through mapping columns to tracker parameters. You can preview the data before confirming the import.
                 </p>
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">What happens if I lose my phone?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   Since data is stored locally, it's important to create regular backups. We recommend saving backups to cloud storage (like Google Drive) so you can restore your data on a new device. Set reminders to create backups regularly, or automate this through your device's file sync settings.
                 </p>
               </div>
             </div>
-          </div>
+          </section>
 
           <!-- Templates & Sharing -->
-          <div class="faq-category">
-            <h2 class="font-display text-2xl font-bold mb-4 mt-8 text-[#6750A4] dark:text-[#D0BCFF]">Templates & Sharing</h2>
+          <section
+            id="templates-sharing"
+            class="faq-category space-y-4 border-t border-gray-100 pt-8 scroll-mt-24 lg:scroll-mt-32 dark:border-gray-800"
+            data-category="templates-sharing"
+          >
+            <h2 class="font-display text-3xl font-bold text-[#6750A4] dark:text-[#D0BCFF]">Templates &amp; Sharing</h2>
             
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">What are tracker templates?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   Templates are pre-configured trackers created by the Trackly community. They provide a quick-start option for common tracking needs like fitness, reading, mood tracking, etc. You can browse the template library, preview templates, and install them with one tap. Once installed, you can customize them to fit your exact needs.
                 </p>
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">Can I share my custom trackers?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300 mb-3">
                   Yes! Trackly offers integrated GitHub template sharing:
                 </p>
@@ -420,33 +588,37 @@ import Layout from '../layouts/Layout.astro';
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">How do built-in templates work?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   Trackly includes curated built-in templates for common tracking needs. These templates come pre-configured with appropriate parameters, input types (including slider ranges and list values), units of measurement, and suggested target values. You can browse templates in the "Explore Templates" screen, preview their configuration, and install them with one tap. Once installed, you can customize them to fit your exact needs - they're just a starting point to get you tracking faster!
                 </p>
               </div>
             </div>
-          </div>
+          </section>
 
           <!-- Premium Features -->
-          <div class="faq-category">
-            <h2 class="font-display text-2xl font-bold mb-4 mt-8 text-[#6750A4] dark:text-[#D0BCFF]">Premium Features</h2>
+          <section
+            id="premium-features"
+            class="faq-category space-y-4 border-t border-gray-100 pt-8 scroll-mt-24 lg:scroll-mt-32 dark:border-gray-800"
+            data-category="premium-features"
+          >
+            <h2 class="font-display text-3xl font-bold text-[#6750A4] dark:text-[#D0BCFF]">Premium Features</h2>
             
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">What's included in Trackly Premium?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300 mb-3">
                   Trackly Premium ($1.99/month) is simple - it removes the free tier limits:
                 </p>
@@ -460,28 +632,28 @@ import Layout from '../layouts/Layout.astro';
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">How much does Premium cost?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   Trackly Premium is $1.99/month (recurring subscription). This simple price unlocks unlimited trackers and unlimited profiles. No hidden fees, no tiers - just one straightforward subscription that removes the free tier limits. You can cancel anytime through the Google Play Store.
                 </p>
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">What are the free tier limits?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300 mb-3">
                   The free tier has only 2 limits:
                 </p>
@@ -495,47 +667,51 @@ import Layout from '../layouts/Layout.astro';
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">Can I try Premium before purchasing?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   Yes! New users receive a free trial period to explore all Premium features. The trial duration is shown when you start the subscription process in the app. No credit card required for the trial.
                 </p>
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">What happens if I cancel Premium?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   You'll continue to have Premium access until the end of your current billing period. After that, you'll revert to the free tier (3 trackers, 1 profile). All your data remains intact - you just won't be able to create new trackers beyond the limit or add new profiles. All other features (AI, charts, reminders, etc.) continue to work normally. You can resubscribe at any time to regain unlimited access.
                 </p>
               </div>
             </div>
-          </div>
+          </section>
 
           <!-- Reminders & Notifications -->
-          <div class="faq-category">
-            <h2 class="font-display text-2xl font-bold mb-4 mt-8 text-[#6750A4] dark:text-[#D0BCFF]">Reminders & Notifications</h2>
+          <section
+            id="reminders-notifications"
+            class="faq-category space-y-4 border-t border-gray-100 pt-8 scroll-mt-24 lg:scroll-mt-32 dark:border-gray-800"
+            data-category="reminders-notifications"
+          >
+            <h2 class="font-display text-3xl font-bold text-[#6750A4] dark:text-[#D0BCFF]">Reminders &amp; Notifications</h2>
             
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">Can I set reminders to log entries?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300 mb-3">
                   Yes! Trackly offers flexible reminder options with 5 different reminder types:
                 </p>
@@ -552,47 +728,51 @@ import Layout from '../layouts/Layout.astro';
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">How do I manage notification permissions?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   You can manage notification permissions in your device's app settings. On Android 13+, you'll be prompted to allow notifications when you create your first reminder. You can also enable/disable notifications for Trackly at any time through Android Settings > Apps > Trackly > Notifications.
                 </p>
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">Can I snooze reminders?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   Reminder snooze functionality is planned for a future update. Currently, you can dismiss reminders or tap to open the app and log your entry. You can also temporarily disable reminders in the tracker settings by toggling the active status, or customize notification preferences to disable phone notifications, dashboard notifications, or haptic feedback individually.
                 </p>
               </div>
             </div>
-          </div>
+          </section>
 
           <!-- Data Analysis & Insights -->
-          <div class="faq-category">
-            <h2 class="font-display text-2xl font-bold mb-4 mt-8 text-[#6750A4] dark:text-[#D0BCFF]">Data Analysis & Insights</h2>
+          <section
+            id="data-analysis-insights"
+            class="faq-category space-y-4 border-t border-gray-100 pt-8 scroll-mt-24 lg:scroll-mt-32 dark:border-gray-800"
+            data-category="data-analysis-insights"
+          >
+            <h2 class="font-display text-3xl font-bold text-[#6750A4] dark:text-[#D0BCFF]">Data Analysis &amp; Insights</h2>
             
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">How does data aggregation work in charts?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300 mb-3">
                   Trackly's AI intelligently aggregates your data based on the time range and metric type:
                 </p>
@@ -618,14 +798,14 @@ import Layout from '../layouts/Layout.astro';
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">What insights can the AI provide about my data?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300 mb-3">
                   Trackly's AI analyzes your data to provide 6 types of insights:
                 </p>
@@ -640,14 +820,14 @@ import Layout from '../layouts/Layout.astro';
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">Can I filter charts by date range?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300 mb-3">
                   Yes! All charts in the Insights screen support dynamic date range filtering with 9 time ranges:
                 </p>
@@ -661,81 +841,89 @@ import Layout from '../layouts/Layout.astro';
                 </p>
               </div>
             </div>
-          </div>
+          </section>
 
           <!-- Privacy & Security -->
-          <div class="faq-category">
-            <h2 class="font-display text-2xl font-bold mb-4 mt-8 text-[#6750A4] dark:text-[#D0BCFF]">Privacy & Security</h2>
+          <section
+            id="privacy-security"
+            class="faq-category space-y-4 border-t border-gray-100 pt-8 scroll-mt-24 lg:scroll-mt-32 dark:border-gray-800"
+            data-category="privacy-security"
+          >
+            <h2 class="font-display text-3xl font-bold text-[#6750A4] dark:text-[#D0BCFF]">Privacy &amp; Security</h2>
             
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">Is my data private?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   Absolutely. All your tracking data is stored locally on your device and never uploaded to any servers. When you use AI features, only the minimum necessary data is sent securely and is immediately discarded after processing. We don't collect, store, or sell your personal data. See our Privacy Policy for complete details.
                 </p>
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">Can I password-protect the app?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   App-level password protection is planned for a future update. For now, you can use your device's built-in security features like screen lock, app pinning, or secure folder functionality to protect your Trackly data.
                 </p>
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">What data does Trackly collect?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   Trackly collects minimal anonymous usage data to improve the app (like crash reports and feature usage statistics). We never collect your actual tracking data or personally identifiable information. You can opt out of analytics in the app settings. See our Privacy Policy for complete details.
                 </p>
               </div>
             </div>
-          </div>
+          </section>
 
           <!-- Technical Support -->
-          <div class="faq-category">
-            <h2 class="font-display text-2xl font-bold mb-4 mt-8 text-[#6750A4] dark:text-[#D0BCFF]">Technical Support</h2>
+          <section
+            id="technical-support"
+            class="faq-category space-y-4 border-t border-gray-100 pt-8 scroll-mt-24 lg:scroll-mt-32 dark:border-gray-800"
+            data-category="technical-support"
+          >
+            <h2 class="font-display text-3xl font-bold text-[#6750A4] dark:text-[#D0BCFF]">Technical Support</h2>
             
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">I found a bug. How do I report it?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   We appreciate bug reports! You can report bugs through the app's Settings > Help & Feedback section, or by leaving a review on the Google Play Store. Please include details about what happened, what you expected to happen, and steps to reproduce the issue if possible.
                 </p>
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">The app is crashing. What should I do?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300 mb-3">
                   Try these troubleshooting steps:
                 </p>
@@ -744,47 +932,46 @@ import Layout from '../layouts/Layout.astro';
                   <li>Make sure you have the latest version of Trackly installed</li>
                   <li>Clear the app cache (Settings > Apps > Trackly > Storage > Clear Cache)</li>
                   <li>If the problem persists, create a backup and try reinstalling the app</li>
-                  <li>Contact support with details about when the crash occurs</li>
                 </ol>
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">How do I request a new feature?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   We love hearing feature ideas! Submit your suggestions through Settings > Help & Feedback in the app, or leave a review on the Play Store. While we can't implement every suggestion, we carefully consider all feedback when planning future updates.
                 </p>
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">Does Trackly work on tablets?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   Yes! Trackly works on Android tablets. The app is optimized for various screen sizes and will adapt its layout accordingly. Full tablet-optimized layouts with multi-pane views are planned for a future update.
                 </p>
               </div>
             </div>
 
-            <div class="faq-item bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-              <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            <div class="faq-item overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-gray-800/80 dark:bg-gray-900/80">
+              <button type="button" class="faq-question flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-gray-900 transition-colors hover:bg-gray-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750A4] dark:text-gray-100 dark:hover:bg-gray-800/80">
                 <span class="font-semibold text-lg">What Android version is required?</span>
-                <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="faq-icon h-5 w-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
               </button>
-              <div class="faq-answer hidden px-6 pb-4">
+              <div class="faq-answer hidden px-6 pb-6 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                 <p class="text-gray-700 dark:text-gray-300">
                   Trackly requires Android 8.0 (Oreo) or higher. This covers the vast majority of Android devices currently in use. We recommend using the latest Android version available for your device for the best experience.
                 </p>
@@ -794,13 +981,20 @@ import Layout from '../layouts/Layout.astro';
 
         </div>
 
-        <!-- No Results Message -->
-        <div id="no-results" class="hidden text-center py-12">
-          <div class="text-6xl mb-4">🔍</div>
-          <h3 class="font-display text-2xl font-bold mb-2">No results found</h3>
-          <p class="text-gray-600 dark:text-gray-400">
-            Try different keywords or browse all FAQs above
-          </p>
+          <!-- No Results Message -->
+          <div
+            id="no-results"
+            class="hidden rounded-3xl border border-dashed border-gray-300 bg-white/80 p-12 text-center shadow-inner dark:border-gray-700 dark:bg-gray-900/70"
+          >
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#6750A4]/10 text-3xl">
+              ?
+            </div>
+            <h3 class="mt-6 font-display text-2xl font-semibold text-gray-900 dark:text-white">No results found</h3>
+            <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">
+              Try different keywords or explore the topics on the left to discover more answers.
+            </p>
+          </div>
+
         </div>
 
       </div>
@@ -808,94 +1002,290 @@ import Layout from '../layouts/Layout.astro';
   </section>
 
   <script>
-    // FAQ Search and Accordion Functionality
     document.addEventListener('DOMContentLoaded', () => {
-      const searchInput = document.getElementById('faq-search') as HTMLInputElement;
-      const faqContainer = document.getElementById('faq-container') as HTMLElement;
-      const noResults = document.getElementById('no-results') as HTMLElement;
-      const searchResultsCount = document.getElementById('search-results-count') as HTMLElement;
-      const resultsCount = document.getElementById('results-count') as HTMLElement;
-      const faqItems = document.querySelectorAll('.faq-item');
-      const faqQuestions = document.querySelectorAll('.faq-question');
+      const searchInput = document.getElementById('faq-search') as HTMLInputElement | null;
+      const faqContainer = document.getElementById('faq-container') as HTMLElement | null;
+      const noResults = document.getElementById('no-results') as HTMLElement | null;
+      const searchResultsCount = document.getElementById('search-results-count') as HTMLElement | null;
+      const resultsCount = document.getElementById('results-count') as HTMLElement | null;
+      const faqNav = document.getElementById('faq-nav');
+      const navWrapper = document.getElementById('faq-nav-wrapper') as HTMLElement | null;
 
-      // Accordion functionality
-      faqQuestions.forEach((question) => {
-        question.addEventListener('click', () => {
-          const faqItem = question.closest('.faq-item') as HTMLElement;
-          const answer = faqItem.querySelector('.faq-answer') as HTMLElement;
-          const icon = question.querySelector('.faq-icon') as HTMLElement;
+      if (!searchInput || !faqContainer) {
+        return;
+      }
 
-          // Toggle current item
-          const isOpen = !answer.classList.contains('hidden');
-          
-          if (isOpen) {
-            answer.classList.add('hidden');
-            icon.style.transform = 'rotate(0deg)';
-          } else {
-            answer.classList.remove('hidden');
-            icon.style.transform = 'rotate(180deg)';
+      const faqItems = Array.from(document.querySelectorAll<HTMLElement>('.faq-item'));
+      const faqQuestions = Array.from(document.querySelectorAll<HTMLButtonElement>('.faq-question'));
+      const faqCategories = Array.from(document.querySelectorAll<HTMLElement>('.faq-category'));
+      const navButtons = faqNav ? Array.from(faqNav.querySelectorAll<HTMLButtonElement>('[data-category-target]')) : [];
+      const navButtonMap = new Map<string, HTMLButtonElement>();
+      const navItemMap = new Map<string, HTMLElement>();
+      const categoryTotals = new Map<string, number>();
+
+      faqCategories.forEach((category) => {
+        const id = category.id || category.dataset.category;
+        if (!id) {
+          return;
+        }
+        const total = category.querySelectorAll('.faq-item').length;
+        categoryTotals.set(id, total);
+      });
+
+      const setNavHighlight = (targetId: string) => {
+        navButtons.forEach((button) => {
+          const isActive = button.dataset.categoryTarget === targetId;
+          button.classList.toggle('bg-[#6750A4]/10', isActive);
+          button.classList.toggle('dark:bg-[#D0BCFF]/10', isActive);
+          button.classList.toggle('text-[#6750A4]', isActive);
+          button.classList.toggle('dark:text-[#D0BCFF]', isActive);
+          button.classList.toggle('shadow-sm', isActive);
+
+          const countEl = button.querySelector<HTMLElement>('.faq-nav-count');
+          if (countEl) {
+            countEl.classList.toggle('bg-[#6750A4]', isActive);
+            countEl.classList.toggle('text-white', isActive);
+            countEl.classList.toggle('dark:bg-[#D0BCFF]', isActive);
+            countEl.classList.toggle('dark:text-gray-900', isActive);
+          }
+        });
+      };
+
+      const setActiveNav = (targetId: string | undefined) => {
+        if (!targetId) {
+          return;
+        }
+        setNavHighlight(targetId);
+      };
+
+      navButtons.forEach((button) => {
+        const targetId = button.dataset.categoryTarget;
+        if (!targetId) {
+          return;
+        }
+        navButtonMap.set(targetId, button);
+        const navItem = button.closest<HTMLElement>('[data-nav-item]');
+        if (navItem) {
+          navItemMap.set(targetId, navItem);
+        }
+
+        const countEl = button.querySelector<HTMLElement>('.faq-nav-count');
+        if (countEl) {
+          const total = categoryTotals.get(targetId) ?? 0;
+          countEl.textContent = total.toString();
+        }
+
+        button.addEventListener('click', (event) => {
+          event.preventDefault();
+          const targetCategory = document.getElementById(targetId);
+          if (targetCategory) {
+            targetCategory.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setActiveNav(targetId);
           }
         });
       });
 
+      if (faqCategories.length > 0) {
+        setActiveNav(faqCategories[0].id);
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visibleEntry = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+          if (visibleEntry) {
+            const id = (visibleEntry.target as HTMLElement).id;
+            if (id) {
+              setActiveNav(id);
+            }
+          }
+        },
+        {
+          rootMargin: '-30% 0px -50% 0px',
+          threshold: [0.15, 0.3, 0.6],
+        }
+      );
+
+      faqCategories.forEach((category) => observer.observe(category));
+
+      // Accordion functionality
+      faqQuestions.forEach((question) => {
+        question.setAttribute('aria-expanded', 'false');
+        const faqItem = question.closest('.faq-item');
+        const answer = faqItem?.querySelector('.faq-answer') as HTMLElement | null;
+        const icon = question.querySelector('.faq-icon') as HTMLElement | null;
+        if (answer) {
+          answer.setAttribute('aria-hidden', 'true');
+        }
+
+        question.addEventListener('click', () => {
+          if (!answer) {
+            return;
+          }
+
+          const isOpen = !answer.classList.contains('hidden');
+          if (isOpen) {
+            answer.classList.add('hidden');
+            question.setAttribute('aria-expanded', 'false');
+            answer.setAttribute('aria-hidden', 'true');
+            if (icon) {
+              icon.style.transform = 'rotate(0deg)';
+            }
+          } else {
+            answer.classList.remove('hidden');
+            question.setAttribute('aria-expanded', 'true');
+            answer.setAttribute('aria-hidden', 'false');
+            if (icon) {
+              icon.style.transform = 'rotate(180deg)';
+            }
+          }
+        });
+      });
+
+      const resetNavCounts = () => {
+        categoryTotals.forEach((total, categoryId) => {
+          const button = navButtonMap.get(categoryId);
+          const navItem = navItemMap.get(categoryId);
+
+          if (button) {
+            const countEl = button.querySelector<HTMLElement>('.faq-nav-count');
+            if (countEl) {
+              countEl.textContent = total.toString();
+            }
+          }
+
+          if (navItem) {
+            navItem.style.display = '';
+          }
+        });
+      };
+
+      const updateNavForSearch = (visibleCategoryCounts: Map<string, number>) => {
+        categoryTotals.forEach((_total, categoryId) => {
+          const button = navButtonMap.get(categoryId);
+          const navItem = navItemMap.get(categoryId);
+          const count = visibleCategoryCounts.get(categoryId) ?? 0;
+
+          if (button) {
+            const countEl = button.querySelector<HTMLElement>('.faq-nav-count');
+            if (countEl) {
+              countEl.textContent = count.toString();
+            }
+          }
+
+          if (navItem) {
+            navItem.style.display = count > 0 ? '' : 'none';
+          }
+        });
+      };
+
       // Search functionality
-      searchInput.addEventListener('input', (e) => {
-        const searchTerm = (e.target as HTMLInputElement).value.toLowerCase().trim();
-        
+      searchInput.addEventListener('input', (event) => {
+        const searchTerm = (event.target as HTMLInputElement).value.toLowerCase().trim();
+
         if (searchTerm === '') {
-          // Show all items and categories
-          faqItems.forEach(item => {
-            (item as HTMLElement).style.display = 'block';
+          faqItems.forEach((item) => {
+            item.style.display = '';
           });
-          document.querySelectorAll('.faq-category').forEach(category => {
-            (category as HTMLElement).style.display = 'block';
+
+          faqCategories.forEach((category) => {
+            category.style.display = '';
           });
-          faqContainer.style.display = 'block';
-          noResults.classList.add('hidden');
-          searchResultsCount.classList.add('hidden');
+
+          faqContainer.style.display = '';
+
+          if (noResults) {
+            noResults.classList.add('hidden');
+          }
+
+          if (searchResultsCount) {
+            searchResultsCount.classList.add('hidden');
+          }
+
+          if (navWrapper) {
+            navWrapper.classList.remove('hidden');
+          }
+
+          resetNavCounts();
+          if (faqCategories.length > 0) {
+            setActiveNav(faqCategories[0].id);
+          }
+
           return;
         }
 
         let visibleCount = 0;
-        const categories = new Map<HTMLElement, number>();
+        const visibleByCategory = new Map<string, number>();
 
-        // Filter FAQ items
-        faqItems.forEach(item => {
-          const question = item.querySelector('.faq-question span')?.textContent?.toLowerCase() || '';
-          const answer = item.querySelector('.faq-answer')?.textContent?.toLowerCase() || '';
-          const matches = question.includes(searchTerm) || answer.includes(searchTerm);
-          
+        faqItems.forEach((item) => {
+          const questionText = item.querySelector('.faq-question span')?.textContent?.toLowerCase() ?? '';
+          const answerText = item.querySelector('.faq-answer')?.textContent?.toLowerCase() ?? '';
+          const matches = questionText.includes(searchTerm) || answerText.includes(searchTerm);
+
           if (matches) {
-            (item as HTMLElement).style.display = 'block';
-            visibleCount++;
-            
-            // Track which categories have visible items
-            const category = (item as HTMLElement).closest('.faq-category') as HTMLElement;
+            item.style.display = '';
+            visibleCount += 1;
+
+            const category = item.closest<HTMLElement>('.faq-category');
             if (category) {
-              const count = categories.get(category) || 0;
-              categories.set(category, count + 1);
+              const id = category.id || category.dataset.category;
+              if (id) {
+                const current = visibleByCategory.get(id) ?? 0;
+                visibleByCategory.set(id, current + 1);
+              }
             }
           } else {
-            (item as HTMLElement).style.display = 'none';
+            item.style.display = 'none';
           }
         });
 
-        // Show/hide categories based on visible items
-        document.querySelectorAll('.faq-category').forEach(category => {
-          const count = categories.get(category as HTMLElement) || 0;
-          (category as HTMLElement).style.display = count > 0 ? 'block' : 'none';
+        faqCategories.forEach((category) => {
+          const id = category.id || category.dataset.category;
+          const count = id ? visibleByCategory.get(id) ?? 0 : 0;
+          category.style.display = count > 0 ? '' : 'none';
         });
 
-        // Show/hide results
+        updateNavForSearch(visibleByCategory);
+
         if (visibleCount === 0) {
           faqContainer.style.display = 'none';
-          noResults.classList.remove('hidden');
-          searchResultsCount.classList.add('hidden');
-        } else {
-          faqContainer.style.display = 'block';
+          if (navWrapper) {
+            navWrapper.classList.add('hidden');
+          }
+          if (noResults) {
+            noResults.classList.remove('hidden');
+          }
+          if (searchResultsCount) {
+            searchResultsCount.classList.add('hidden');
+          }
+          return;
+        }
+
+        faqContainer.style.display = '';
+        if (navWrapper) {
+          navWrapper.classList.remove('hidden');
+        }
+        if (noResults) {
           noResults.classList.add('hidden');
+        }
+        if (searchResultsCount && resultsCount) {
           searchResultsCount.classList.remove('hidden');
           resultsCount.textContent = visibleCount.toString();
+        }
+
+        const firstMatchId = faqCategories.find((category) => {
+          const id = category.id || category.dataset.category;
+          if (!id) {
+            return false;
+          }
+          const count = visibleByCategory.get(id) ?? 0;
+          return count > 0;
+        })?.id;
+
+        if (firstMatchId) {
+          setActiveNav(firstMatchId);
         }
       });
     });
