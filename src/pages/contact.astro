@@ -1,0 +1,176 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const params = Astro.url.searchParams;
+const isSuccess = params.has('sent');
+const errorCode = params.get('error');
+const errorMessages: Record<string, string> = {
+  missing: 'Please fill in all required fields and try again.',
+  failed: 'We hit a snag while sending your message. Please try again in a moment.',
+  unavailable: 'Email service is temporarily unavailable. Please email us directly instead.',
+};
+const errorMessage = errorCode ? errorMessages[errorCode] ?? 'Unable to send your message. Please try again later.' : null;
+---
+
+<Layout
+  title="Contact - Trackly"
+  description="Reach the Trackly team for product support, billing questions, partnership opportunities, and more."
+>
+  <section class="section-padding bg-primary/5 dark:bg-[#2B2338]">
+    <div class="container">
+      <div class="max-w-3xl mx-auto text-center">
+        <h1 class="font-display text-5xl md:text-6xl font-bold mb-6">
+          Contact Trackly
+        </h1>
+        <p class="text-lg md:text-xl text-gray-600 dark:text-gray-300">
+          We read every message and route it to the right team. Choose the enquiry type so we can get you the best answer, typically within one business day.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding pt-0">
+    <div class="container">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-10 items-start">
+        <div class="lg:col-span-2 space-y-6">
+          <div class="space-y-3">
+            <h2 class="font-display text-3xl md:text-4xl font-bold">
+              Send us a message
+            </h2>
+            <p class="text-gray-600 dark:text-gray-400">
+              Share as much detail as you can and we&apos;ll connect you with the right member of the Trackly team. We usually reply within one business day.
+            </p>
+          </div>
+          <div class="rounded-3xl bg-white dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800 p-6 space-y-1">
+            <p class="text-sm font-semibold text-gray-700 dark:text-gray-200">Prefer email?</p>
+            <a class="text-base font-medium text-[#6750A4] dark:text-[#D0BCFF]" href="mailto:hi@tracklyhq.com">
+              hi@tracklyhq.com
+            </a>
+          </div>
+          {isSuccess && (
+            <div class="rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-900/30 dark:text-emerald-200 px-4 py-3 text-sm">
+              Thanks! We received your message and will get back to you soon.
+            </div>
+          )}
+          {errorMessage && (
+            <div class="rounded-2xl border border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-200 px-4 py-3 text-sm">
+              {errorMessage}
+            </div>
+          )}
+          <div class="rounded-3xl bg-gray-100 dark:bg-gray-900/60 p-6 space-y-2">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#6750A4]/10 text-[#6750A4] dark:bg-[#D0BCFF]/15 dark:text-[#D0BCFF]">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 5.75v6.5l4 2.25" />
+                  <circle cx="12" cy="12" r="8.25" />
+                </svg>
+              </span>
+              <div>
+                <p class="text-sm font-semibold">Support hours</p>
+                <p class="text-sm text-gray-600 dark:text-gray-400">
+                  Monday to Friday, 8am – 6pm PT
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#6750A4]/10 text-[#6750A4] dark:bg-[#D0BCFF]/15 dark:text-[#D0BCFF]">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 12h13.5" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 5.25l6.5 6.75-6.5 6.75" />
+                </svg>
+              </span>
+              <div>
+                <p class="text-sm font-semibold">Need quick answers?</p>
+                <p class="text-sm text-gray-600 dark:text-gray-400">
+                  Check the <a class="text-[#6750A4] dark:text-[#D0BCFF] font-medium" href="/faq">FAQ</a> or <a class="text-[#6750A4] dark:text-[#D0BCFF] font-medium" href="/features">feature guides</a>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-3">
+          <form class="card space-y-6" method="post" action="/api/contact">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <label class="flex flex-col gap-2 text-sm font-medium text-gray-700 dark:text-gray-300" for="fullName">
+                Full name
+                <input
+                  id="fullName"
+                  name="fullName"
+                  type="text"
+                  required
+                  class="w-full rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-base text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#6750A4] transition"
+                  placeholder="Jane Doe"
+                  autocomplete="name"
+                />
+              </label>
+              <label class="flex flex-col gap-2 text-sm font-medium text-gray-700 dark:text-gray-300" for="email">
+                Email
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  class="w-full rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-base text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#6750A4] transition"
+                  placeholder="you@company.com"
+                  autocomplete="email"
+                />
+              </label>
+            </div>
+            <label class="flex flex-col gap-2 text-sm font-medium text-gray-700 dark:text-gray-300" for="company">
+              Company or organization <span class="text-xs text-gray-500 dark:text-gray-500">(optional)</span>
+              <input
+                id="company"
+                name="company"
+                type="text"
+                class="w-full rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-base text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#6750A4] transition"
+                placeholder="Trackly Labs"
+                autocomplete="organization"
+              />
+            </label>
+            <label class="flex flex-col gap-2 text-sm font-medium text-gray-700 dark:text-gray-300" for="enquiryType">
+              Enquiry type
+              <select
+                id="enquiryType"
+                name="enquiryType"
+                required
+                class="w-full rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-base text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#6750A4] transition appearance-none"
+              >
+                <option value="" disabled selected>Select an option</option>
+                <option value="general">General enquiry</option>
+                <option value="product-support">Product support</option>
+                <option value="billing">Billing or subscriptions</option>
+                <option value="feature-request">Feature request</option>
+                <option value="bug-report">Bug report</option>
+                <option value="partnership">Partnership opportunity</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-2 text-sm font-medium text-gray-700 dark:text-gray-300" for="message">
+              How can we help?
+              <textarea
+                id="message"
+                name="message"
+                rows="6"
+                required
+                class="w-full rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-base text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#6750A4] transition resize-none"
+                placeholder="Share details about your request..."
+              ></textarea>
+            </label>
+            <div class="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-400">
+              <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#6750A4]/10 text-[#6750A4] dark:bg-[#D0BCFF]/15 dark:text-[#D0BCFF]">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <p>
+                By submitting this form you agree to our <a class="text-[#6750A4] dark:text-[#D0BCFF] font-medium" href="/privacy">Privacy Policy</a>.
+              </p>
+            </div>
+            <button type="submit" class="btn-primary w-full justify-center">
+              Send message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
