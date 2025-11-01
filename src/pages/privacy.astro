@@ -94,16 +94,43 @@ import Layout from '../layouts/Layout.astro';
           <div class="card">
             <h2 class="font-display text-2xl font-bold mb-4">Permissions</h2>
             <p class="text-gray-600 dark:text-gray-400 mb-4">
-              Trackly requests the following Android permissions:
+              Trackly follows a privacy-first approach to permissions. We only request permissions when you actually try to use a feature that needs them, and it's always your choice to accept or decline.
             </p>
-            <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400">
-              <li><strong>Storage:</strong> To save photos and export/import data</li>
-              <li><strong>Camera:</strong> To take photos for tracking entries (optional)</li>
-              <li><strong>Notifications:</strong> To send reminders (optional)</li>
+            
+            <h3 class="font-semibold text-lg mb-2 mt-4">Automatic Permissions (Granted at Install)</h3>
+            <p class="text-gray-600 dark:text-gray-400 mb-2 text-sm">
+              These are standard permissions that don't require your explicit approval:
+            </p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400 mb-4">
+              <li><strong>Vibration:</strong> To provide haptic feedback during interactions</li>
+              <li><strong>Billing:</strong> For in-app purchases (Google Play Billing)</li>
+              <li><strong>Boot Completed:</strong> To restart reminders after device reboot</li>
+              <li><strong>Exact Alarms:</strong> To schedule precise reminder times</li>
+              <li><strong>Storage:</strong> For file operations using scoped storage (Android 13+)</li>
             </ul>
-            <p class="text-gray-600 dark:text-gray-400 mt-4">
-              All permissions are used only for their stated purposes and you can revoke them at any time in Android settings.
+
+            <h3 class="font-semibold text-lg mb-2 mt-4">Optional Permissions (Requested When Needed)</h3>
+            <p class="text-gray-600 dark:text-gray-400 mb-2 text-sm">
+              These permissions are only requested when you try to use the specific feature. The app will ask for your permission, and you can choose to accept or decline. If you decline, the feature won't work, but the rest of the app functions normally.
             </p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400 mb-4">
+              <li><strong>Camera:</strong> Asked when you tap the camera button to capture photos for tracking entries</li>
+              <li><strong>Notifications:</strong> Asked when you enable reminders (required on Android 13+)</li>
+              <li><strong>Location:</strong> Asked when you try to capture GPS coordinates for location-based parameters</li>
+              <li><strong>Microphone:</strong> Asked when you tap voice input for audio notes or AI chat</li>
+              <li><strong>Biometric:</strong> Asked when you enable fingerprint/face unlock for the app</li>
+            </ul>
+
+            <div class="bg-tertiary/10 dark:bg-tertiary-dark/10 rounded-2xl p-4 mt-4">
+              <p class="text-sm font-medium mb-2">✅ Your Control:</p>
+              <p class="text-sm text-gray-600 dark:text-gray-400">
+                • Permissions are requested only when you use the feature<br/>
+                • You can accept or decline any optional permission<br/>
+                • The app gracefully handles denied permissions - it won't crash<br/>
+                • You can revoke permissions anytime in Android Settings<br/>
+                • Denying permissions only disables that specific feature, not the entire app
+              </p>
+            </div>
           </div>
 
           <div class="card">
@@ -126,7 +153,7 @@ import Layout from '../layouts/Layout.astro';
               If you have any questions about this privacy policy or Trackly's data practices, please contact us at:
             </p>
             <p class="text-primary dark:text-primary-dark font-medium mt-2">
-              privacy@trackly.app
+              hi@tracklyhq.com
             </p>
           </div>
         </div>
@@ -136,7 +163,7 @@ import Layout from '../layouts/Layout.astro';
           <p class="text-gray-700 dark:text-gray-300">
             ✅ All data stays on your device<br/>
             ✅ No accounts, no servers, no tracking<br/>
-            ✅ Works 100% offline<br/>
+            ✅ All core functions work 100% offline<br/>
             ✅ Optional AI features with your own API keys<br/>
             ✅ Export your data anytime<br/>
             ✅ You're in complete control
