@@ -3,6 +3,23 @@ import Layout from '../layouts/Layout.astro';
 
 const templates = [
   {
+    id: 'weight',
+    name: 'Weight',
+    icon: '⚖️',
+    description: 'Track body weight changes over time',
+    color: '#64B5F6',
+    category: 'Health & Fitness',
+    parameters: [
+      { name: 'Weight', type: 'FREE_TEXT' }
+    ],
+    reminders: [
+      { label: 'Morning Weigh-in', time: '08:00 AM', frequency: 'Daily (All days)' }
+    ],
+    charts: [
+      { name: 'Weight Trend', type: 'LINE', xAxis: 'Date', yAxis: 'Weight (kg)' }
+    ]
+  },
+  {
     id: 'book-tracker',
     name: 'Book Tracker',
     icon: '📚',
@@ -198,6 +215,69 @@ const categories = ['All', ...new Set(templates.map(t => t.category))];
                   ))}
                 </div>
               </div>
+
+              {template.charts && template.charts.length > 0 && (
+                <div class="mb-4">
+                  <h4 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                    Charts ({template.charts.length})
+                  </h4>
+                  <div class="space-y-2">
+                    {template.charts.map((chart) => (
+                      <div class="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-3">
+                        <div class="flex items-start gap-2 text-sm">
+                          <span class="text-lg">📊</span>
+                          <div class="flex-1">
+                            <div class="font-medium text-gray-800 dark:text-gray-200 mb-1">{chart.name}</div>
+                            <div class="text-xs text-gray-600 dark:text-gray-400 space-y-0.5">
+                              <div class="flex items-center gap-1">
+                                <span class="font-medium">Type:</span>
+                                <span>{chart.type}</span>
+                              </div>
+                              <div class="flex items-center gap-1">
+                                <span class="font-medium">X-axis:</span>
+                                <span>{chart.xAxis}</span>
+                              </div>
+                              <div class="flex items-center gap-1">
+                                <span class="font-medium">Y-axis:</span>
+                                <span>{chart.yAxis}</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {template.reminders && template.reminders.length > 0 && (
+                <div class="mb-4">
+                  <h4 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                    </svg>
+                    Reminders ({template.reminders.length})
+                  </h4>
+                  <div class="space-y-2">
+                    {template.reminders.map((reminder) => (
+                      <div class="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-3">
+                        <div class="flex items-start gap-2 text-sm">
+                          <span class="text-lg">⏰</span>
+                          <div class="flex-1">
+                            <div class="font-medium text-gray-800 dark:text-gray-200 mb-1">{reminder.label}</div>
+                            <div class="text-xs text-gray-600 dark:text-gray-400">
+                              <div>{reminder.time} • {reminder.frequency}</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <button 
                 data-template-id={template.id}

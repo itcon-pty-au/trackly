@@ -1,0 +1,59 @@
+{
+  "version": "2.0",
+  "templates": [
+    {
+      "id": "weight",
+      "name": "Weight",
+      "icon": "⚖️",
+      "description": "Track body weight changes over time",
+      "color": "#64B5F6",
+      "category": "Health & Fitness",
+      "parameters": [
+        {
+          "name": "Weight",
+          "unit": "kg",
+          "inputType": "FREE_TEXT",
+          "listValues": null,
+          "targetValue": null,
+          "sliderMin": null,
+          "sliderMax": null,
+          "sliderStep": null
+        }
+      ],
+      "reminders": [
+        {
+          "label": "Morning Weigh-in",
+          "reminderType": "DAILY_SCHEDULE",
+          "timeOfDay": "08:00",
+          "daysOfWeek": "Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday",
+          "timesPerDay": null,
+          "startTime": null,
+          "endTime": null,
+          "multipleDailyTimes": null,
+          "intervalHours": null,
+          "intervalDays": null,
+          "intervalValue": null,
+          "intervalUnit": null,
+          "oneTimeTimestamp": null,
+          "cronExpression": null,
+          "isActive": true,
+          "skipPhoneNotification": false,
+          "skipDashboardNotification": false,
+          "skipHapticFeedback": false
+        }
+      ],
+      "charts": [
+        {
+          "name": "Weight Trend",
+          "chartType": "LINE",
+          "configJson": "{\"showDataPoints\":true,\"showTrendLine\":true,\"timeRange\":\"30_DAYS\",\"yAxisMin\":null,\"yAxisMax\":null}"
+        }
+      ],
+      "meta": {
+        "createdBy": "Trackly Team",
+        "githubUsername": null,
+        "sharedDate": 1730505600000
+      }
+    }
+  ]
+}
