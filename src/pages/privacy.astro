@@ -38,26 +38,25 @@ import Layout from '../layouts/Layout.astro';
           <div class="card">
             <h2 class="font-display text-2xl font-bold mb-4">Offline-First Architecture</h2>
             <p class="text-gray-600 dark:text-gray-400 mb-4">
-              Trackly is designed to work 100% offline. All features function without an internet connection:
+              Trackly is designed to work 100% offline. All features except AI Chat function without an internet connection:
             </p>
             <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400">
               <li>Create and manage unlimited trackers</li>
-              <li>Add tracking entries with photos</li>
               <li>View analytics and charts</li>
-              <li>Use AI features (when configured with local models)</li>
               <li>Set reminders and notifications</li>
+              <li>Backup & Restore tracker/app data</li>
             </ul>
           </div>
 
           <div class="card">
             <h2 class="font-display text-2xl font-bold mb-4">AI Features</h2>
             <p class="text-gray-600 dark:text-gray-400 mb-4">
-              Trackly includes optional AI-powered insights and chat features. These features require you to provide your own API key from supported providers (OpenAI, Anthropic, Google Gemini, or GitHub Models).
+              Trackly includes optional AI-powered insights and chat features. These features require you to provide your own Gemini API key.
             </p>
             <div class="bg-tertiary/10 dark:bg-tertiary-dark/10 rounded-2xl p-4 mb-4">
               <p class="text-sm font-medium mb-2">⚠️ Important AI Privacy Notice:</p>
               <p class="text-sm text-gray-600 dark:text-gray-400">
-                When you use AI features, your tracking data may be sent to the AI provider you've configured (e.g., OpenAI, Google). This data is processed according to their privacy policies. We recommend reviewing your chosen AI provider's data handling practices.
+                When you use AI features, your tracking data may be sent to the AI provider (Google Gemini). This data is processed according to their privacy policies. We recommend reviewing Google's data handling practices.
               </p>
             </div>
             <p class="text-gray-600 dark:text-gray-400">
@@ -71,8 +70,9 @@ import Layout from '../layouts/Layout.astro';
               Your data security is paramount:
             </p>
             <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400">
-              <li><strong>Local Storage:</strong> All data is stored locally on your device using Android's secure SQLite database</li>
-              <li><strong>Password Protection:</strong> Optional password protection with encryption for sensitive data</li>
+              <li><strong>Local Storage:</strong> All data is stored locally on your device using Android's secure inbuilt database</li>
+              <li><strong>Encrypted Backups:</strong> App backup/restore feature always uses encryption to protect your data. Automatic backups can optionally be encrypted</li>
+              <li><strong>Plain Text Exports:</strong> Individual tracker CSV exports, data portability ZIP exports, and AI chat markdown exports are in plain text format for easy readability and portability</li>
               <li><strong>No External Access:</strong> No one, including us, can access your data</li>
               <li><strong>Device Security:</strong> Your data security depends on your device's security settings</li>
             </ul>
