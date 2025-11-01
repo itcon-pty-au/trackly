@@ -1,112 +1,127 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const templates = [
-  {
-    id: 'weight',
-    name: 'Weight',
-    icon: '⚖️',
-    description: 'Track body weight changes over time',
-    color: '#64B5F6',
-    category: 'Health & Fitness',
-    parameters: [
-      { name: 'Weight', type: 'FREE_TEXT' }
-    ],
-    reminders: [
-      { label: 'Morning Weigh-in', time: '08:00 AM', frequency: 'Daily (All days)' }
-    ],
-    charts: [
-      { name: 'Weight Trend', type: 'LINE', xAxis: 'Date', yAxis: 'Weight (kg)' }
-    ]
-  },
-  {
-    id: 'book-tracker',
-    name: 'Book Tracker',
-    icon: '📚',
-    description: 'Track your reading journey with books, chapters, and ratings',
-    color: '#8D6E63',
-    category: 'Lifestyle',
-    parameters: [
-      { name: 'Book Title', type: 'FREE_TEXT' },
-      { name: 'Author', type: 'FREE_TEXT' },
-      { name: 'Pages Read', type: 'FREE_TEXT' },
-      { name: 'Chapter', type: 'FREE_TEXT' },
-      { name: 'Rating', type: 'LIST' },
-      { name: 'Notes', type: 'TEXT_AREA' }
-    ]
-  },
-  {
-    id: 'study-session',
-    name: 'Study Session',
-    icon: '📖',
-    description: 'Track study sessions, subjects, and learning effectiveness',
-    color: '#5C6BC0',
-    category: 'Productivity',
-    parameters: [
-      { name: 'Subject', type: 'FREE_TEXT' },
-      { name: 'Duration', type: 'FREE_TEXT' },
-      { name: 'Topic Covered', type: 'FREE_TEXT' },
-      { name: 'Effectiveness', type: 'LIST' },
-      { name: 'Understanding Level', type: 'SLIDER' },
-      { name: 'Notes', type: 'TEXT_AREA' }
-    ]
-  },
-  {
-    id: 'expense-tracker',
-    name: 'Expense Tracker',
-    icon: '💰',
-    description: 'Monitor your spending habits and budget across categories',
-    color: '#66BB6A',
-    category: 'Lifestyle',
-    parameters: [
-      { name: 'Amount', type: 'FREE_TEXT' },
-      { name: 'Category', type: 'LIST' },
-      { name: 'Payment Method', type: 'LIST' },
-      { name: 'Description', type: 'FREE_TEXT' },
-      { name: 'Notes', type: 'TEXT_AREA' }
-    ]
-  },
-  {
-    id: 'work-break',
-    name: 'Work Break',
-    icon: '☕',
-    description: 'Track break times and duration to maintain work-life balance',
-    color: '#FF8A65',
-    category: 'Productivity',
-    parameters: [
-      { name: 'Break Type', type: 'LIST' },
-      { name: 'Duration', type: 'FREE_TEXT' },
-      { name: 'Start Time', type: 'FREE_TEXT' },
-      { name: 'Activity', type: 'LIST' },
-      { name: 'Refreshed', type: 'CHECKBOX' },
-      { name: 'Notes', type: 'TEXT_AREA' }
-    ]
-  },
-  {
-    id: 'car-service',
-    name: 'Car Service',
-    icon: '🚗',
-    description: 'Keep track of vehicle maintenance, services, and repairs',
-    color: '#42A5F5',
-    category: 'Lifestyle',
-    parameters: [
-      { name: 'Service Type', type: 'LIST' },
-      { name: 'Mileage', type: 'FREE_TEXT' },
-      { name: 'Cost', type: 'FREE_TEXT' },
-      { name: 'Service Center', type: 'FREE_TEXT' },
-      { name: 'Next Service Due', type: 'FREE_TEXT' },
-      { name: 'Notes', type: 'TEXT_AREA' }
-    ]
+// GitHub configuration
+const GITHUB_REPO = 'itcon-pty-au/trackly';
+const GITHUB_API = `https://api.github.com/repos/${GITHUB_REPO}`;
+
+interface GitHubIssue {
+  number: number;
+  title: string;
+  body: string;
+  labels: Array<{ name: string }>;
+  html_url: string;
+}
+
+interface Template {
+  id: string;
+  name: string;
+  icon: string;
+  description: string;
+  color: string;
+  category: string;
+  parameters: Array<{
+    name: string;
+    unit: string;
+    inputType: string;
+  }>;
+  reminders?: Array<{
+    label: string;
+    reminderType: string;
+    timeOfDay?: string;
+    daysOfWeek?: string;
+  }>;
+  charts?: Array<{
+    name: string;
+    chartType: string;
+  }>;
+  issueNumber: number;
+  issueUrl: string;
+}
+
+// Fetch approved templates from GitHub Issues
+async function fetchApprovedTemplates(): Promise<Template[]> {
+  try {
+    const response = await fetch(
+      `${GITHUB_API}/issues?labels=template,approved&state=all&per_page=100`,
+      {
+        headers: {
+          'Accept': 'application/vnd.github.v3+json',
+          'User-Agent': 'Trackly-Website'
+        }
+      }
+    );
+
+    if (!response.ok) {
+      console.error('Failed to fetch templates:', response.status);
+      return [];
+    }
+
+    const issues: GitHubIssue[] = await response.json();
+    const templates: Template[] = [];
+
+    for (const issue of issues) {
+      try {
+        // Extract JSON from issue body (between ```json and ```)
+        const jsonMatch = issue.body?.match(/```json\s*\n([\s\S]*?)\n```/);
+        if (!jsonMatch) continue;
+
+        const templateData = JSON.parse(jsonMatch[1]);
+        
+        // Create processed template for UI
+        const template: Template = {
+          id: templateData.id || `template_${issue.number}`,
+          name: templateData.name,
+          icon: templateData.icon,
+          description: templateData.description,
+          color: templateData.color,
+          category: templateData.category,
+          parameters: templateData.parameters || [],
+          reminders: templateData.reminders?.map((r: any) => ({
+            label: r.label,
+            reminderType: r.reminderType,
+            timeOfDay: r.timeOfDay,
+            daysOfWeek: r.daysOfWeek
+          })),
+          charts: templateData.charts?.map((c: any) => ({
+            name: c.name,
+            chartType: c.chartType
+          })),
+          issueNumber: issue.number,
+          issueUrl: issue.html_url
+        };
+
+        templates.push(template);
+      } catch (error) {
+        console.error(`Failed to parse template from issue #${issue.number}:`, error);
+      }
+    }
+
+    return templates;
+  } catch (error) {
+    console.error('Error fetching templates:', error);
+    return [];
   }
-];
+}
+
+const templates = await fetchApprovedTemplates();
 
 const getInputTypeLabel = (type: string) => {
   const labels: Record<string, string> = {
     'FREE_TEXT': 'Text Input',
     'TEXT_AREA': 'Multi-line Text',
+    'NUMBER': 'Number',
     'LIST': 'Dropdown',
     'CHECKBOX': 'Checkbox',
-    'SLIDER': 'Slider (1-10)'
+    'TOGGLE': 'Toggle',
+    'SLIDER': 'Slider',
+    'COUNTER': 'Counter',
+    'RATING': 'Rating',
+    'DATE': 'Date',
+    'TIME': 'Time',
+    'DURATION': 'Duration',
+    'PHOTO': 'Photo',
+    'LOCATION': 'Location'
   };
   return labels[type] || type;
 };
@@ -115,11 +130,47 @@ const getInputTypeIcon = (type: string) => {
   const icons: Record<string, string> = {
     'FREE_TEXT': '📝',
     'TEXT_AREA': '📄',
+    'NUMBER': '🔢',
     'LIST': '📋',
     'CHECKBOX': '☑️',
-    'SLIDER': '🎚️'
+    'TOGGLE': '🔘',
+    'SLIDER': '🎚️',
+    'COUNTER': '➕',
+    'RATING': '⭐',
+    'DATE': '📅',
+    'TIME': '⏰',
+    'DURATION': '⏱️',
+    'PHOTO': '📷',
+    'LOCATION': '📍'
   };
   return icons[type] || '•';
+};
+
+const formatReminderTime = (timeOfDay?: string) => {
+  if (!timeOfDay) return '';
+  const [hours, minutes] = timeOfDay.split(':');
+  const hour = parseInt(hours);
+  const ampm = hour >= 12 ? 'PM' : 'AM';
+  const displayHour = hour % 12 || 12;
+  return `${displayHour}:${minutes} ${ampm}`;
+};
+
+const formatReminderFrequency = (reminderType: string, daysOfWeek?: string) => {
+  if (reminderType === 'DAILY_SCHEDULE') {
+    if (daysOfWeek) {
+      const days = daysOfWeek.split(',');
+      if (days.length === 7) return 'Daily (All days)';
+      if (days.length === 5 && !days.includes('Saturday') && !days.includes('Sunday')) return 'Weekdays';
+      if (days.length === 2 && days.includes('Saturday') && days.includes('Sunday')) return 'Weekends';
+      return `${days.length} days/week`;
+    }
+    return 'Daily';
+  }
+  if (reminderType === 'MULTIPLE_DAILY') return 'Multiple times daily';
+  if (reminderType === 'INTERVAL') return 'Recurring';
+  if (reminderType === 'ONE_TIME') return 'One time';
+  if (reminderType === 'ADVANCED') return 'Custom schedule';
+  return reminderType;
 };
 
 const categories = ['All', ...new Set(templates.map(t => t.category))];
@@ -170,8 +221,25 @@ const categories = ['All', ...new Set(templates.map(t => t.category))];
       </div>
 
       <div class="max-w-6xl mx-auto">
-        <div id="templatesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {templates.map((template) => (
+        {templates.length === 0 ? (
+          <div class="text-center py-16">
+            <div class="text-6xl mb-4">📦</div>
+            <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">No approved templates yet</h3>
+            <p class="text-gray-600 dark:text-gray-400 mb-6">Templates are being reviewed. Check back soon!</p>
+            <a 
+              href="https://github.com/itcon-pty-au/trackly/issues?q=is%3Aissue+label%3Atemplate" 
+              target="_blank"
+              class="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white font-semibold rounded-xl hover:bg-primary/90 transition-colors"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+              View All Template Submissions
+            </a>
+          </div>
+        ) : (
+          <div id="templatesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {templates.map((template) => (
             <div 
               class="template-card bg-surface dark:bg-surface-dark rounded-2xl shadow-elevation-2 p-6 hover:shadow-elevation-3 transition-all duration-300"
               data-name={template.name.toLowerCase()}
@@ -207,10 +275,10 @@ const categories = ['All', ...new Set(templates.map(t => t.category))];
                 <div class="space-y-2">
                   {template.parameters.map((param) => (
                     <div class="flex items-center gap-2 text-sm">
-                      <span class="text-lg">{getInputTypeIcon(param.type)}</span>
+                      <span class="text-lg">{getInputTypeIcon(param.inputType)}</span>
                       <span class="font-medium text-gray-800 dark:text-gray-200">{param.name}</span>
                       <span class="text-gray-500 dark:text-gray-400">•</span>
-                      <span class="text-gray-600 dark:text-gray-400 text-xs">{getInputTypeLabel(param.type)}</span>
+                      <span class="text-gray-600 dark:text-gray-400 text-xs">{getInputTypeLabel(param.inputType)}</span>
                     </div>
                   ))}
                 </div>
@@ -231,19 +299,9 @@ const categories = ['All', ...new Set(templates.map(t => t.category))];
                           <span class="text-lg">📊</span>
                           <div class="flex-1">
                             <div class="font-medium text-gray-800 dark:text-gray-200 mb-1">{chart.name}</div>
-                            <div class="text-xs text-gray-600 dark:text-gray-400 space-y-0.5">
-                              <div class="flex items-center gap-1">
-                                <span class="font-medium">Type:</span>
-                                <span>{chart.type}</span>
-                              </div>
-                              <div class="flex items-center gap-1">
-                                <span class="font-medium">X-axis:</span>
-                                <span>{chart.xAxis}</span>
-                              </div>
-                              <div class="flex items-center gap-1">
-                                <span class="font-medium">Y-axis:</span>
-                                <span>{chart.yAxis}</span>
-                              </div>
+                            <div class="text-xs text-gray-600 dark:text-gray-400">
+                              <span class="font-medium">Type:</span>
+                              <span> {chart.chartType}</span>
                             </div>
                           </div>
                         </div>
@@ -269,7 +327,7 @@ const categories = ['All', ...new Set(templates.map(t => t.category))];
                           <div class="flex-1">
                             <div class="font-medium text-gray-800 dark:text-gray-200 mb-1">{reminder.label}</div>
                             <div class="text-xs text-gray-600 dark:text-gray-400">
-                              <div>{reminder.time} • {reminder.frequency}</div>
+                              <div>{formatReminderTime(reminder.timeOfDay)} • {formatReminderFrequency(reminder.reminderType, reminder.daysOfWeek)}</div>
                             </div>
                           </div>
                         </div>
@@ -280,17 +338,18 @@ const categories = ['All', ...new Set(templates.map(t => t.category))];
               )}
 
               <button 
-                data-template-id={template.id}
+                data-issue-url={template.issueUrl}
                 class="copy-url-btn w-full flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-primary to-tertiary text-white font-semibold rounded-xl hover:shadow-lg transition-all duration-300 hover:scale-[1.02]"
               >
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                 </svg>
-                <span class="btn-text">Copy Template URL</span>
+                <span class="btn-text">View on GitHub</span>
               </button>
             </div>
           ))}
-        </div>
+          </div>
+        )}
 
         <!-- No Results Message -->
         <div id="noResults" class="hidden text-center py-16">
@@ -306,22 +365,22 @@ const categories = ['All', ...new Set(templates.map(t => t.category))];
           <div class="flex gap-4">
             <div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold">1</div>
             <div>
-              <h3 class="font-semibold text-gray-900 dark:text-white mb-1">Copy Template URL</h3>
-              <p class="text-gray-600 dark:text-gray-400 text-sm">Click the "Copy Template URL" button on any template above</p>
+              <h3 class="font-semibold text-gray-900 dark:text-white mb-1">View Template on GitHub</h3>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">Click "View on GitHub" to see the full template details and JSON</p>
             </div>
           </div>
           <div class="flex gap-4">
             <div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold">2</div>
             <div>
               <h3 class="font-semibold text-gray-900 dark:text-white mb-1">Open Trackly App</h3>
-              <p class="text-gray-600 dark:text-gray-400 text-sm">Navigate to Settings → Import & Export → Import from URL</p>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">Navigate to Explore Templates screen in the app</p>
             </div>
           </div>
           <div class="flex gap-4">
             <div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold">3</div>
             <div>
-              <h3 class="font-semibold text-gray-900 dark:text-white mb-1">Paste & Import</h3>
-              <p class="text-gray-600 dark:text-gray-400 text-sm">Paste the URL and tap "Import" to add the template to your trackers</p>
+              <h3 class="font-semibold text-gray-900 dark:text-white mb-1">Import Template</h3>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">Templates from this page are automatically available in the app's Explore Templates section</p>
             </div>
           </div>
         </div>
@@ -341,32 +400,12 @@ const categories = ['All', ...new Set(templates.map(t => t.category))];
     
     let activeCategory = 'All';
     
-    // Copy URL functionality
+    // Navigate to GitHub issue
     copyButtons.forEach(button => {
-      button.addEventListener('click', async () => {
-        const templateId = button.getAttribute('data-template-id');
-        const url = `https://trackly.vercel.app/templates/${templateId}.json`;
-        const btnText = button.querySelector('.btn-text');
-        
-        if (!btnText) return;
-        
-        try {
-          await navigator.clipboard.writeText(url);
-          
-          const originalText = btnText.textContent;
-          btnText.textContent = '✓ Copied!';
-          button.classList.add('opacity-75');
-          
-          setTimeout(() => {
-            btnText.textContent = originalText;
-            button.classList.remove('opacity-75');
-          }, 2000);
-        } catch (err) {
-          console.error('Failed to copy:', err);
-          btnText.textContent = 'Failed to copy';
-          setTimeout(() => {
-            btnText.textContent = 'Copy Template URL';
-          }, 2000);
+      button.addEventListener('click', () => {
+        const issueUrl = button.getAttribute('data-issue-url');
+        if (issueUrl) {
+          window.open(issueUrl, '_blank');
         }
       });
     });
