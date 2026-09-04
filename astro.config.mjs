@@ -5,6 +5,7 @@ import tailwind from '@astrojs/tailwind';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://tracklyhq.com',
+  site: 'https://itcon-pty-au.github.io',
+  base: '/trackly',
   integrations: [tailwind()]
 });

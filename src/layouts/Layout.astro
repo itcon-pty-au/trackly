@@ -7,6 +7,7 @@ interface Props {
 }
 
 const { title, description = 'Trackly - Your flexible metrics tracking companion. Track anything that matters to you with custom trackers powered by AI.' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <!doctype html>
@@ -20,13 +21,13 @@ const { title, description = 'Trackly - Your flexible metrics tracking companion
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image" content={`${base}/og-image.png`} />
     
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     
     <title>{title}</title>
     
@@ -70,7 +71,7 @@ const { title, description = 'Trackly - Your flexible metrics tracking companion
     <nav class="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-b border-gray-200 dark:border-gray-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16">
-          <a href="/" class="flex items-center gap-2">
+          <a href={`${base}/`} class="flex items-center gap-2">
             <div class="w-8 h-8 bg-gradient-to-br from-[#6750A4] to-[#7D5260] rounded-xl flex items-center justify-center">
               <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" width="20" fill="white">
                 <path d="M0 0h24v24H0V0z" fill="none"/>
@@ -81,12 +82,12 @@ const { title, description = 'Trackly - Your flexible metrics tracking companion
           </a>
           
           <div class="hidden md:flex items-center gap-8">
-            <a href="/" class="text-sm font-medium hover:text-[#6750A4] transition-colors">Home</a>
-            <a href="/features" class="text-sm font-medium hover:text-[#6750A4] transition-colors">Features</a>
-            <a href="/templates" class="text-sm font-medium hover:text-[#6750A4] transition-colors">Templates</a>
-            <a href="/screenshots" class="text-sm font-medium hover:text-[#6750A4] transition-colors">Screenshots</a>
-            <a href="/premium" class="text-sm font-medium hover:text-[#6750A4] transition-colors">Premium</a>
-            <a href="/faq" class="text-sm font-medium hover:text-[#6750A4] transition-colors">FAQ</a>
+            <a href={`${base}/`} class="text-sm font-medium hover:text-[#6750A4] transition-colors">Home</a>
+            <a href={`${base}/features`} class="text-sm font-medium hover:text-[#6750A4] transition-colors">Features</a>
+            <a href={`${base}/templates`} class="text-sm font-medium hover:text-[#6750A4] transition-colors">Templates</a>
+            <a href={`${base}/screenshots`} class="text-sm font-medium hover:text-[#6750A4] transition-colors">Screenshots</a>
+            <a href={`${base}/premium`} class="text-sm font-medium hover:text-[#6750A4] transition-colors">Premium</a>
+            <a href={`${base}/faq`} class="text-sm font-medium hover:text-[#6750A4] transition-colors">FAQ</a>
           </div>
           
           <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
@@ -126,18 +127,18 @@ const { title, description = 'Trackly - Your flexible metrics tracking companion
           <div>
             <h3 class="font-semibold mb-4">Product</h3>
             <ul class="space-y-2">
-              <li><a href="/features" class="text-sm text-gray-600 dark:text-gray-400 hover:text-[#6750A4] transition-colors">Features</a></li>
-              <li><a href="/templates" class="text-sm text-gray-600 dark:text-gray-400 hover:text-[#6750A4] transition-colors">Templates</a></li>
-              <li><a href="/screenshots" class="text-sm text-gray-600 dark:text-gray-400 hover:text-[#6750A4] transition-colors">Screenshots</a></li>
-              <li><a href="/premium" class="text-sm text-gray-600 dark:text-gray-400 hover:text-[#6750A4] transition-colors">Premium</a></li>
-              <li><a href="/faq" class="text-sm text-gray-600 dark:text-gray-400 hover:text-[#6750A4] transition-colors">FAQ</a></li>
+              <li><a href={`${base}/features`} class="text-sm text-gray-600 dark:text-gray-400 hover:text-[#6750A4] transition-colors">Features</a></li>
+              <li><a href={`${base}/templates`} class="text-sm text-gray-600 dark:text-gray-400 hover:text-[#6750A4] transition-colors">Templates</a></li>
+              <li><a href={`${base}/screenshots`} class="text-sm text-gray-600 dark:text-gray-400 hover:text-[#6750A4] transition-colors">Screenshots</a></li>
+              <li><a href={`${base}/premium`} class="text-sm text-gray-600 dark:text-gray-400 hover:text-[#6750A4] transition-colors">Premium</a></li>
+              <li><a href={`${base}/faq`} class="text-sm text-gray-600 dark:text-gray-400 hover:text-[#6750A4] transition-colors">FAQ</a></li>
             </ul>
           </div>
           
           <div>
             <h3 class="font-semibold mb-4">Legal</h3>
             <ul class="space-y-2">
-              <li><a href="/privacy" class="text-sm text-gray-600 dark:text-gray-400 hover:text-[#6750A4] transition-colors">Privacy Policy</a></li>
+              <li><a href={`${base}/privacy`} class="text-sm text-gray-600 dark:text-gray-400 hover:text-[#6750A4] transition-colors">Privacy Policy</a></li>
             </ul>
           </div>
         </div>

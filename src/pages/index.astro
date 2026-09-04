@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <Layout title="Trackly - Build Your Own Tracking System">
@@ -24,7 +25,7 @@ import Layout from '../layouts/Layout.astro';
               </svg>
               Download for Android
             </a>
-            <a href="/features" class="btn-secondary">
+            <a href={`${base}/features`} class="btn-secondary">
               See How It Works
             </a>
           </div>
@@ -34,7 +35,7 @@ import Layout from '../layouts/Layout.astro';
         <div class="lg:col-span-5 animate-slide-in-right">
           <div class="bg-gradient-to-br from-primary/10 to-tertiary/10 rounded-3xl p-8 flex items-center justify-center" style="min-height:400px;">
             <creattie-embed
-              src="/creattie/hero.json"
+              src={`${base}/creattie/hero.json`}
               delay="1"
               speed="100"
               frame_rate="24"

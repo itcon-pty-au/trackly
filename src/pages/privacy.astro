@@ -6,151 +6,139 @@ import Layout from '../layouts/Layout.astro';
   <section class="section-padding">
     <div class="container max-w-4xl">
       <h1 class="font-display text-5xl md:text-6xl font-bold mb-6">Privacy Policy</h1>
-      <p class="text-gray-600 dark:text-gray-400 mb-12">Last updated: October 11, 2025</p>
+      <p class="text-gray-600 dark:text-gray-400 mb-12">Last updated: September 4, 2026</p>
 
       <div class="prose prose-lg dark:prose-invert max-w-none">
         <div class="card mb-8">
           <h2 class="font-display text-2xl font-bold mb-4">Our Privacy Commitment</h2>
           <p class="text-gray-600 dark:text-gray-400">
-            At Trackly, privacy is not an afterthought—it's a core principle. We believe your personal data belongs to you, and you alone. This privacy policy explains our approach to data handling and your rights as a user.
+            Trackly is an offline-first Android app. Your trackers, entries, photos, locations,
+            reminders, profiles, settings, and AI chat history are stored locally on your device
+            unless you deliberately use an online feature or export or share them.
           </p>
         </div>
 
         <div class="space-y-8">
           <div class="card">
-            <h2 class="font-display text-2xl font-bold mb-4">Data Storage & Collection</h2>
-            <h3 class="font-semibold text-lg mb-2">What We Store</h3>
+            <h2 class="font-display text-2xl font-bold mb-4">Data Stored on Your Device</h2>
             <p class="text-gray-600 dark:text-gray-400 mb-4">
-              Trackly stores all your tracking data locally on your Android device using SQLite database. This includes:
+              Trackly stores app data locally, including custom tracker definitions, entries and
+              notes, photos and location values you add, profiles, reminders, charts, settings,
+              purchase-entitlement state, and AI settings and chat history.
             </p>
-            <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400 mb-4">
-              <li>Custom trackers you create (names, custom fields, settings)</li>
-              <li>Tracking entries (values, dates, notes, photos)</li>
-              <li>App settings and preferences</li>
-              <li>Reminders and notifications configurations</li>
-            </ul>
-            <h3 class="font-semibold text-lg mb-2">What We Don't Collect</h3>
             <p class="text-gray-600 dark:text-gray-400">
-              We do not collect, transmit, or store any of your data on external servers. No accounts, no analytics, no tracking pixels, no third-party data sharing.
+              Trackly does not require a Trackly account and does not include advertising or a
+              third-party analytics or crash-reporting SDK in the current release.
             </p>
           </div>
 
           <div class="card">
-            <h2 class="font-display text-2xl font-bold mb-4">Offline-First Architecture</h2>
-            <p class="text-gray-600 dark:text-gray-400 mb-4">
-              Trackly is designed to work 100% offline. All features except AI Chat function without an internet connection:
-            </p>
-            <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400">
-              <li>Create and manage unlimited trackers</li>
-              <li>View analytics and charts</li>
-              <li>Set reminders and notifications</li>
-              <li>Backup & Restore tracker/app data</li>
-            </ul>
-          </div>
+            <h2 class="font-display text-2xl font-bold mb-4">Optional Online Features</h2>
 
-          <div class="card">
-            <h2 class="font-display text-2xl font-bold mb-4">AI Features</h2>
+            <h3 class="font-semibold text-lg mb-2">AI features through OpenRouter</h3>
             <p class="text-gray-600 dark:text-gray-400 mb-4">
-              Trackly includes optional AI-powered insights and chat features. These features require you to provide your own Gemini API key.
+              If you choose to use AI chat or insights, Trackly sends your prompt and the tracker
+              context needed to answer it to OpenRouter. Depending on your request, that context
+              can include tracker names, parameters, entries, notes, dates, and other data you
+              recorded. OpenRouter routes the request to the AI model provider you select. Your
+              OpenRouter API key is stored encrypted on your device and is transmitted to
+              OpenRouter to authenticate requests that you initiate. OpenRouter and the selected
+              model provider process this data under their own terms and privacy policies.
             </p>
-            <div class="bg-tertiary/10 dark:bg-tertiary-dark/10 rounded-2xl p-4 mb-4">
-              <p class="text-sm font-medium mb-2">⚠️ Important AI Privacy Notice:</p>
-              <p class="text-sm text-gray-600 dark:text-gray-400">
-                When you use AI features, your tracking data may be sent to the AI provider (Google Gemini). This data is processed according to their privacy policies. We recommend reviewing Google's data handling practices.
-              </p>
-            </div>
+
+            <h3 class="font-semibold text-lg mb-2">Community template sharing</h3>
+            <p class="text-gray-600 dark:text-gray-400 mb-4">
+              If you deliberately choose “Share as Template,” Trackly sends the template data you
+              selected to the Trackly backend. This can include a GitHub username or profile name,
+              tracker name, description, category, parameters, and—only when you opt in—reminder
+              and chart configuration. The backend creates or updates a public GitHub issue so the
+              template can be reviewed and shared with the community. Do not include personal or
+              sensitive information in a public template.
+            </p>
+
+            <h3 class="font-semibold text-lg mb-2">Google Play services</h3>
             <p class="text-gray-600 dark:text-gray-400">
-              You have complete control: AI features are entirely optional and can be disabled at any time in settings.
+              Google Play processes purchase and licensing information when you view or buy the
+              optional one-time premium product. Google handles that data under Google's privacy
+              policy; Trackly stores only the local purchase-entitlement state and purchase token
+              needed to provide premium access.
             </p>
           </div>
 
           <div class="card">
-            <h2 class="font-display text-2xl font-bold mb-4">Data Security</h2>
+            <h2 class="font-display text-2xl font-bold mb-4">Permissions and Device Data</h2>
             <p class="text-gray-600 dark:text-gray-400 mb-4">
-              Your data security is paramount:
+              Trackly requests access only when it is needed for a feature you choose to use:
             </p>
             <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400">
-              <li><strong>Local Storage:</strong> All data is stored locally on your device using Android's secure inbuilt database</li>
-              <li><strong>Encrypted Backups:</strong> App backup/restore feature always uses encryption to protect your data. Automatic backups can optionally be encrypted</li>
-              <li><strong>Plain Text Exports:</strong> Individual tracker CSV exports, data portability ZIP exports, and AI chat markdown exports are in plain text format for easy readability and portability</li>
-              <li><strong>No External Access:</strong> No one, including us, can access your data</li>
-              <li><strong>Device Security:</strong> Your data security depends on your device's security settings</li>
+              <li><strong>Camera:</strong> capture a photo for a tracker entry.</li>
+              <li><strong>Photos and files:</strong> select, import, export, back up, or restore data using Android's system pickers and scoped storage.</li>
+              <li><strong>Precise or approximate location:</strong> attach your current coordinates to a location field.</li>
+              <li><strong>Microphone:</strong> convert speech to text when you activate voice input.</li>
+              <li><strong>Notifications and exact alarms:</strong> deliver reminders at the times you configure.</li>
+              <li><strong>Biometric authentication:</strong> let Android verify you before protected app access; Trackly does not receive or store biometric data.</li>
+              <li><strong>Boot completed and vibration:</strong> restore scheduled reminders after a reboot and provide notification or interface feedback.</li>
             </ul>
+            <p class="text-gray-600 dark:text-gray-400 mt-4">
+              You can deny or revoke optional permissions in Android Settings. The related feature
+              may stop working, but the rest of the app remains available.
+            </p>
           </div>
 
           <div class="card">
-            <h2 class="font-display text-2xl font-bold mb-4">Data Backup & Export</h2>
-            <p class="text-gray-600 dark:text-gray-400 mb-4">
-              You have full control over your data:
-            </p>
+            <h2 class="font-display text-2xl font-bold mb-4">Backups, Exports, and Retention</h2>
             <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400">
-              <li><strong>Export:</strong> Export all your data at any time in JSON format</li>
-              <li><strong>Import:</strong> Import previously exported data</li>
-              <li><strong>Backup:</strong> Create backups to your device storage or cloud services of your choice</li>
-              <li><strong>Delete:</strong> Permanently delete all data from the app</li>
+              <li>Encrypted app backups protect their contents with the password or encryption option you choose.</li>
+              <li>CSV, portability ZIP, and AI chat Markdown exports may be plain text. Anyone with access to an exported file may be able to read it.</li>
+              <li>If you save or share a file through another app or cloud provider, that provider's privacy practices apply.</li>
+              <li>Local data remains until you delete it in Trackly, clear the app's storage, or uninstall the app.</li>
+              <li>AI requests are retained, if at all, according to OpenRouter and the selected model provider's policies.</li>
+              <li>Community templates remain in the public GitHub repository until removed. Contact us to request removal.</li>
             </ul>
           </div>
 
           <div class="card">
-            <h2 class="font-display text-2xl font-bold mb-4">Permissions</h2>
-            <p class="text-gray-600 dark:text-gray-400 mb-4">
-              Trackly follows a privacy-first approach to permissions. We only request permissions when you actually try to use a feature that needs them, and it's always your choice to accept or decline.
+            <h2 class="font-display text-2xl font-bold mb-4">Security</h2>
+            <p class="text-gray-600 dark:text-gray-400">
+              Trackly uses Android platform protections, encrypted storage for the OpenRouter API
+              key, HTTPS for online features, and encrypted whole-app backups when enabled. No
+              method of storage or transmission is completely secure, so protect your device and
+              avoid placing sensitive information in public templates or unencrypted exports.
             </p>
-            
-            <h3 class="font-semibold text-lg mb-2 mt-4">Automatic Permissions (Granted at Install)</h3>
-            <p class="text-gray-600 dark:text-gray-400 mb-2 text-sm">
-              These are standard permissions that don't require your explicit approval:
-            </p>
-            <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400 mb-4">
-              <li><strong>Vibration:</strong> To provide haptic feedback during interactions</li>
-              <li><strong>Billing:</strong> For in-app purchases (Google Play Billing)</li>
-              <li><strong>Boot Completed:</strong> To restart reminders after device reboot</li>
-              <li><strong>Exact Alarms:</strong> To schedule precise reminder times</li>
-              <li><strong>Storage:</strong> For file operations using scoped storage (Android 13+)</li>
-            </ul>
+          </div>
 
-            <h3 class="font-semibold text-lg mb-2 mt-4">Optional Permissions (Requested When Needed)</h3>
-            <p class="text-gray-600 dark:text-gray-400 mb-2 text-sm">
-              These permissions are only requested when you try to use the specific feature. The app will ask for your permission, and you can choose to accept or decline. If you decline, the feature won't work, but the rest of the app functions normally.
+          <div class="card">
+            <h2 class="font-display text-2xl font-bold mb-4">Your Choices and Deletion</h2>
+            <p class="text-gray-600 dark:text-gray-400">
+              You can use Trackly's core tracking features without AI or template sharing. You can
+              export your data, delete individual items, delete all local app data, remove your
+              OpenRouter key, revoke permissions, or uninstall Trackly. For removal of a publicly
+              shared community template, email us at the address below with enough information to
+              identify the GitHub issue.
             </p>
-            <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400 mb-4">
-              <li><strong>Camera:</strong> Asked when you tap the camera button to capture photos for tracking entries</li>
-              <li><strong>Notifications:</strong> Asked when you enable reminders (required on Android 13+)</li>
-              <li><strong>Location:</strong> Asked when you try to capture GPS coordinates for location-based parameters</li>
-              <li><strong>Microphone:</strong> Asked when you tap voice input for audio notes or AI chat</li>
-              <li><strong>Biometric:</strong> Asked when you enable fingerprint/face unlock for the app</li>
-            </ul>
-
-            <div class="bg-tertiary/10 dark:bg-tertiary-dark/10 rounded-2xl p-4 mt-4">
-              <p class="text-sm font-medium mb-2">✅ Your Control:</p>
-              <p class="text-sm text-gray-600 dark:text-gray-400">
-                • Permissions are requested only when you use the feature<br/>
-                • You can accept or decline any optional permission<br/>
-                • The app gracefully handles denied permissions - it won't crash<br/>
-                • You can revoke permissions anytime in Android Settings<br/>
-                • Denying permissions only disables that specific feature, not the entire app
-              </p>
-            </div>
           </div>
 
           <div class="card">
             <h2 class="font-display text-2xl font-bold mb-4">Children's Privacy</h2>
             <p class="text-gray-600 dark:text-gray-400">
-              Trackly does not collect any personal information from anyone, including children under 13. Since all data is stored locally, children can use the app safely under parental guidance.
+              Trackly is a general-audience app and is not directed to children under 13. We do not
+              knowingly collect personal information from children. A parent or guardian who
+              believes a child shared personal information through an online feature can contact us.
             </p>
           </div>
 
           <div class="card">
             <h2 class="font-display text-2xl font-bold mb-4">Changes to This Policy</h2>
             <p class="text-gray-600 dark:text-gray-400">
-              We may update this privacy policy from time to time. Any changes will be reflected on this page with an updated "Last updated" date. Continued use of the app after changes constitutes acceptance of the updated policy.
+              We may update this policy as Trackly changes. The current version and effective date
+              will be posted on this page.
             </p>
           </div>
 
           <div class="card">
             <h2 class="font-display text-2xl font-bold mb-4">Contact Us</h2>
             <p class="text-gray-600 dark:text-gray-400">
-              If you have any questions about this privacy policy or Trackly's data practices, please contact us at:
+              For privacy questions or deletion requests, contact:
             </p>
             <p class="text-primary dark:text-primary-dark font-medium mt-2">
               hi@tracklyhq.com
@@ -159,14 +147,13 @@ import Layout from '../layouts/Layout.astro';
         </div>
 
         <div class="mt-12 p-6 bg-primary-container dark:bg-primary-container-dark rounded-3xl">
-          <h3 class="font-display text-xl font-bold mb-2">TL;DR - Privacy Summary</h3>
+          <h3 class="font-display text-xl font-bold mb-2">Privacy Summary</h3>
           <p class="text-gray-700 dark:text-gray-300">
-            ✅ All data stays on your device<br/>
-            ✅ No accounts, no servers, no tracking<br/>
-            ✅ All core functions work 100% offline<br/>
-            ✅ Optional AI features with your own API keys<br/>
-            ✅ Export your data anytime<br/>
-            ✅ You're in complete control
+            ✅ Core tracking data stays on your device<br/>
+            ✅ No Trackly account, ads, or third-party analytics SDK<br/>
+            ✅ AI sends selected context to OpenRouter only when you use it<br/>
+            ✅ Community template sharing is optional and public<br/>
+            ✅ You can export or delete your local data
           </p>
         </div>
       </div>
