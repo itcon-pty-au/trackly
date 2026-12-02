@@ -1,104 +1,64 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { absoluteUrl } from '../config';
 
-const templates = [
-  {
-    id: 'weight',
-    name: 'Weight',
-    icon: '⚖️',
-    description: 'Track body weight changes over time',
-    color: '#64B5F6',
-    category: 'Health & Fitness',
-    parameters: [
-      { name: 'Weight', type: 'FREE_TEXT' }
-    ],
-    reminders: [
-      { label: 'Morning Weigh-in', time: '08:00 AM', frequency: 'Daily (All days)' }
-    ],
-    charts: [
-      { name: 'Weight Trend', type: 'LINE', xAxis: 'Date', yAxis: 'Weight (kg)' }
-    ]
-  },
-  {
-    id: 'book-tracker',
-    name: 'Book Tracker',
-    icon: '📚',
-    description: 'Track your reading journey with books, chapters, and ratings',
-    color: '#8D6E63',
-    category: 'Lifestyle',
-    parameters: [
-      { name: 'Book Title', type: 'FREE_TEXT' },
-      { name: 'Author', type: 'FREE_TEXT' },
-      { name: 'Pages Read', type: 'FREE_TEXT' },
-      { name: 'Chapter', type: 'FREE_TEXT' },
-      { name: 'Rating', type: 'LIST' },
-      { name: 'Notes', type: 'TEXT_AREA' }
-    ]
-  },
-  {
-    id: 'study-session',
-    name: 'Study Session',
-    icon: '📖',
-    description: 'Track study sessions, subjects, and learning effectiveness',
-    color: '#5C6BC0',
-    category: 'Productivity',
-    parameters: [
-      { name: 'Subject', type: 'FREE_TEXT' },
-      { name: 'Duration', type: 'FREE_TEXT' },
-      { name: 'Topic Covered', type: 'FREE_TEXT' },
-      { name: 'Effectiveness', type: 'LIST' },
-      { name: 'Understanding Level', type: 'SLIDER' },
-      { name: 'Notes', type: 'TEXT_AREA' }
-    ]
-  },
-  {
-    id: 'expense-tracker',
-    name: 'Expense Tracker',
-    icon: '💰',
-    description: 'Monitor your spending habits and budget across categories',
-    color: '#66BB6A',
-    category: 'Lifestyle',
-    parameters: [
-      { name: 'Amount', type: 'FREE_TEXT' },
-      { name: 'Category', type: 'LIST' },
-      { name: 'Payment Method', type: 'LIST' },
-      { name: 'Description', type: 'FREE_TEXT' },
-      { name: 'Notes', type: 'TEXT_AREA' }
-    ]
-  },
-  {
-    id: 'work-break',
-    name: 'Work Break',
-    icon: '☕',
-    description: 'Track break times and duration to maintain work-life balance',
-    color: '#FF8A65',
-    category: 'Productivity',
-    parameters: [
-      { name: 'Break Type', type: 'LIST' },
-      { name: 'Duration', type: 'FREE_TEXT' },
-      { name: 'Start Time', type: 'FREE_TEXT' },
-      { name: 'Activity', type: 'LIST' },
-      { name: 'Refreshed', type: 'CHECKBOX' },
-      { name: 'Notes', type: 'TEXT_AREA' }
-    ]
-  },
-  {
-    id: 'car-service',
-    name: 'Car Service',
-    icon: '🚗',
-    description: 'Keep track of vehicle maintenance, services, and repairs',
-    color: '#42A5F5',
-    category: 'Lifestyle',
-    parameters: [
-      { name: 'Service Type', type: 'LIST' },
-      { name: 'Mileage', type: 'FREE_TEXT' },
-      { name: 'Cost', type: 'FREE_TEXT' },
-      { name: 'Service Center', type: 'FREE_TEXT' },
-      { name: 'Next Service Due', type: 'FREE_TEXT' },
-      { name: 'Notes', type: 'TEXT_AREA' }
-    ]
-  }
-];
+// The JSON files in public/templates are what the app imports, so the cards are
+// built from them and can never drift from what a user actually gets.
+interface TemplateFile {
+  templates: Array<{
+    name: string;
+    icon: string;
+    description: string;
+    color: string;
+    category: string;
+    parameters: Array<{ name: string; unit?: string | null; inputType: string }>;
+    reminders?: Array<{ label: string; timeOfDay?: string | null; daysOfWeek?: string | null }>;
+    charts?: Array<{ name: string; chartType: string }>;
+  }>;
+}
+
+const files = import.meta.glob<TemplateFile>('../../public/templates/*.json', {
+  eager: true,
+  import: 'default',
+});
+
+const titleCase = (value: string) => value.replace(/\b[a-z]/g, (c) => c.toUpperCase());
+
+const formatTime = (time?: string | null) => {
+  const match = time?.match(/^(\d{1,2}):(\d{2})$/);
+  if (!match) return time ?? '';
+  const hour = Number(match[1]);
+  return `${hour % 12 || 12}:${match[2]} ${hour < 12 ? 'AM' : 'PM'}`;
+};
+
+const formatDays = (days?: string | null) => {
+  const list = (days ?? '').split(',').filter(Boolean);
+  if (list.length === 0) return '';
+  if (list.length === 7) return 'Every day';
+  return list.map((day) => day.slice(0, 3)).join(', ');
+};
+
+const formatChartType = (type: string) => titleCase(type.toLowerCase().replace(/_/g, ' ')) + ' chart';
+
+const templates = Object.entries(files)
+  .flatMap(([path, file]) => {
+    const slug = path.split('/').pop()!.replace(/\.json$/, '');
+    return file.templates.slice(0, 1).map((t) => ({
+      url: absoluteUrl(`/templates/${slug}.json`, Astro.site),
+      name: t.name,
+      icon: t.icon,
+      description: t.description,
+      color: t.color,
+      category: titleCase(t.category),
+      parameters: t.parameters.map((p) => ({ name: p.name, unit: p.unit, type: p.inputType })),
+      reminders: (t.reminders ?? []).map((r) => ({
+        label: r.label,
+        schedule: [formatTime(r.timeOfDay), formatDays(r.daysOfWeek)].filter(Boolean).join(' • '),
+      })),
+      charts: (t.charts ?? []).map((c) => ({ name: c.name, type: formatChartType(c.chartType) })),
+    }));
+  })
+  .sort((a, b) => a.name.localeCompare(b.name));
 
 const getInputTypeLabel = (type: string) => {
   const labels: Record<string, string> = {
@@ -106,7 +66,7 @@ const getInputTypeLabel = (type: string) => {
     'TEXT_AREA': 'Multi-line Text',
     'LIST': 'Dropdown',
     'CHECKBOX': 'Checkbox',
-    'SLIDER': 'Slider (1-10)'
+    'SLIDER': 'Slider'
   };
   return labels[type] || type;
 };
@@ -122,10 +82,10 @@ const getInputTypeIcon = (type: string) => {
   return icons[type] || '•';
 };
 
-const categories = ['All', ...new Set(templates.map(t => t.category))];
+const categories = ['All', ...[...new Set(templates.map(t => t.category))].sort()];
 ---
 
-<Layout title="Templates - Trackly">
+<Layout title="Templates - Trackly" description="Ready-to-use Trackly tracker templates. Copy a template URL and import it straight into the app.">
   <section class="section-padding bg-gradient-to-br from-primary/5 via-tertiary/5 to-secondary/5">
     <div class="container">
       <div class="max-w-4xl mx-auto text-center mb-12">
@@ -146,8 +106,9 @@ const categories = ['All', ...new Set(templates.map(t => t.category))];
           <div class="mb-4">
             <div class="relative">
               <input 
-                type="text" 
+                type="search" 
                 id="searchInput"
+                aria-label="Search templates"
                 placeholder="Search templates by name or description..." 
                 class="w-full px-4 py-3 pl-12 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:border-primary dark:focus:border-primary-dark focus:outline-none transition-colors"
               />
@@ -159,6 +120,7 @@ const categories = ['All', ...new Set(templates.map(t => t.category))];
           <div class="flex flex-wrap gap-2" id="categoryFilter">
             {categories.map(category => (
               <button 
+                type="button"
                 class="category-btn px-4 py-2 rounded-lg font-medium transition-all"
                 data-category={category}
               >
@@ -208,7 +170,7 @@ const categories = ['All', ...new Set(templates.map(t => t.category))];
                   {template.parameters.map((param) => (
                     <div class="flex items-center gap-2 text-sm">
                       <span class="text-lg">{getInputTypeIcon(param.type)}</span>
-                      <span class="font-medium text-gray-800 dark:text-gray-200">{param.name}</span>
+                      <span class="font-medium text-gray-800 dark:text-gray-200">{param.name}{param.unit && <span class="font-normal text-gray-500 dark:text-gray-400"> ({param.unit})</span>}</span>
                       <span class="text-gray-500 dark:text-gray-400">•</span>
                       <span class="text-gray-600 dark:text-gray-400 text-xs">{getInputTypeLabel(param.type)}</span>
                     </div>
@@ -231,20 +193,7 @@ const categories = ['All', ...new Set(templates.map(t => t.category))];
                           <span class="text-lg">📊</span>
                           <div class="flex-1">
                             <div class="font-medium text-gray-800 dark:text-gray-200 mb-1">{chart.name}</div>
-                            <div class="text-xs text-gray-600 dark:text-gray-400 space-y-0.5">
-                              <div class="flex items-center gap-1">
-                                <span class="font-medium">Type:</span>
-                                <span>{chart.type}</span>
-                              </div>
-                              <div class="flex items-center gap-1">
-                                <span class="font-medium">X-axis:</span>
-                                <span>{chart.xAxis}</span>
-                              </div>
-                              <div class="flex items-center gap-1">
-                                <span class="font-medium">Y-axis:</span>
-                                <span>{chart.yAxis}</span>
-                              </div>
-                            </div>
+                            <div class="text-xs text-gray-600 dark:text-gray-400">{chart.type}</div>
                           </div>
                         </div>
                       </div>
@@ -269,7 +218,7 @@ const categories = ['All', ...new Set(templates.map(t => t.category))];
                           <div class="flex-1">
                             <div class="font-medium text-gray-800 dark:text-gray-200 mb-1">{reminder.label}</div>
                             <div class="text-xs text-gray-600 dark:text-gray-400">
-                              <div>{reminder.time} • {reminder.frequency}</div>
+                              <div>{reminder.schedule}</div>
                             </div>
                           </div>
                         </div>
@@ -280,7 +229,8 @@ const categories = ['All', ...new Set(templates.map(t => t.category))];
               )}
 
               <button 
-                data-template-id={template.id}
+                type="button"
+                data-template-url={template.url}
                 class="copy-url-btn w-full flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-primary to-tertiary text-white font-semibold rounded-xl hover:shadow-lg transition-all duration-300 hover:scale-[1.02]"
               >
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -344,29 +294,25 @@ const categories = ['All', ...new Set(templates.map(t => t.category))];
     // Copy URL functionality
     copyButtons.forEach(button => {
       button.addEventListener('click', async () => {
-        const templateId = button.getAttribute('data-template-id');
-        const url = `https://trackly.vercel.app/templates/${templateId}.json`;
+        const url = button.getAttribute('data-template-url');
         const btnText = button.querySelector('.btn-text');
         
-        if (!btnText) return;
+        if (!url || !btnText) return;
         
-        try {
-          await navigator.clipboard.writeText(url);
-          
-          const originalText = btnText.textContent;
-          btnText.textContent = '✓ Copied!';
-          button.classList.add('opacity-75');
-          
-          setTimeout(() => {
-            btnText.textContent = originalText;
-            button.classList.remove('opacity-75');
-          }, 2000);
-        } catch (err) {
-          console.error('Failed to copy:', err);
-          btnText.textContent = 'Failed to copy';
+        const flash = (message: string) => {
+          btnText.textContent = message;
           setTimeout(() => {
             btnText.textContent = 'Copy Template URL';
           }, 2000);
+        };
+        
+        try {
+          await navigator.clipboard.writeText(url);
+          flash('✓ Copied!');
+        } catch {
+          // Clipboard access can be blocked (permissions, in-app browsers).
+          // Show the URL so it can still be copied by hand.
+          window.prompt('Copy this template URL:', url);
         }
       });
     });
@@ -375,11 +321,12 @@ const categories = ['All', ...new Set(templates.map(t => t.category))];
     const updateCategoryButtons = () => {
       categoryButtons.forEach(btn => {
         const category = btn.getAttribute('data-category');
+        btn.setAttribute('aria-pressed', String(category === activeCategory));
         if (category === activeCategory) {
-          btn.classList.add('bg-primary', 'dark:bg-primary-dark', 'text-white');
+          btn.classList.add('bg-primary', 'dark:bg-primary-dark', 'text-white', 'dark:text-gray-900');
           btn.classList.remove('bg-gray-100', 'dark:bg-gray-800', 'text-gray-700', 'dark:text-gray-300');
         } else {
-          btn.classList.remove('bg-primary', 'dark:bg-primary-dark', 'text-white');
+          btn.classList.remove('bg-primary', 'dark:bg-primary-dark', 'text-white', 'dark:text-gray-900');
           btn.classList.add('bg-gray-100', 'dark:bg-gray-800', 'text-gray-700', 'dark:text-gray-300');
         }
       });
@@ -389,7 +336,7 @@ const categories = ['All', ...new Set(templates.map(t => t.category))];
 
     // Filter templates
     const filterTemplates = () => {
-      const searchTerm = searchInput.value.toLowerCase();
+      const searchTerm = searchInput.value.toLowerCase().trim();
       let visibleCount = 0;
 
       templateCards.forEach(card => {
@@ -401,7 +348,7 @@ const categories = ['All', ...new Set(templates.map(t => t.category))];
         const matchesCategory = activeCategory === 'All' || category === activeCategory;
         
         if (matchesSearch && matchesCategory) {
-          (card as HTMLElement).style.display = 'block';
+          (card as HTMLElement).style.display = '';
           visibleCount++;
         } else {
           (card as HTMLElement).style.display = 'none';

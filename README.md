@@ -5,9 +5,9 @@ Official website for Trackly - Your flexible metrics tracking companion.
 ## Tech Stack
 
 - **Framework**: Astro 5.x
-- **Styling**: Tailwind CSS 4.x
+- **Styling**: Tailwind CSS 3.x
 - **Design**: Material Design 3
-- **Deployment**: Static site (can be deployed to Vercel, Netlify, GitHub Pages, etc.)
+- **Deployment**: GitHub Pages via `.github/workflows/deploy.yml` (served under `/trackly`, see `astro.config.mjs`)
 
 ## Development
 
@@ -61,6 +61,7 @@ website/
 │   │   ├── features.astro   # Features page
 │   │   ├── screenshots.astro # Screenshots gallery
 │   │   └── privacy.astro    # Privacy policy
+│   ├── config.ts        # Play Store URL, app version, URL helpers
 │   └── styles/
 │       └── global.css   # Global styles with Material 3 tokens
 ├── astro.config.mjs     # Astro configuration
@@ -99,6 +100,16 @@ Material 3 colors are defined in `tailwind.config.mjs`. To match the exact color
 - **Features**: `src/pages/features.astro`
 - **Screenshots**: `src/pages/screenshots.astro`
 - **Privacy Policy**: `src/pages/privacy.astro`
+
+### Download link and app version
+
+Set `PLAY_STORE_URL`, `APP_VERSION` and `MIN_ANDROID` in `src/config.ts`. While
+`PLAY_STORE_URL` is empty the download button shows "Coming soon to Google Play".
+
+### Templates
+
+Each file in `public/templates/` is a template the app can import by URL. The
+Templates page is generated from those files, so adding a JSON file adds a card.
 
 ### Navigation
 
