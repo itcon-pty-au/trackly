@@ -7,18 +7,24 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: 'Inter', system-serif, sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
   }
-  
-  /* Hide loading overlay once theme is loaded */
-  html.theme-loaded #theme-loading {
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease-out;
+}
+
+@layer base {
+  /* Entrance animations slide in from off-screen; don't let them cause sideways scroll. */
+  main {
+    overflow-x: clip;
   }
 }
 
 @layer components {
+  /* Animations never push the page wider than a phone screen. */
+  creattie-embed {
+    display: block;
+    max-width: 100%;
+  }
+
   .container {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }

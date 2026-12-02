@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+import { base, PLAY_STORE_URL } from '../config';
+const downloadUrl = PLAY_STORE_URL || `${base}/#download`;
 ---
 
 <Layout title="Features - Trackly">
@@ -21,7 +22,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             </div>
             <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">Custom Trackers</h2>
             <p class="text-lg text-gray-600 dark:text-gray-400 mb-6">
-              Create unlimited custom trackers tailored to your exact needs. Define your own custom fields with support for numbers, text, dates, photos, and more. Track anything from workout routines to reading progress, mood patterns to project milestones.
+              Create custom trackers tailored to your exact needs. Define your own custom fields with support for numbers, text, dates, photos, and more. Track anything from workout routines to reading progress, mood patterns to project milestones.
             </p>
             <ul class="space-y-3">
               <li class="flex items-start gap-3">
@@ -40,7 +41,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
                 <svg class="w-6 h-6 text-primary dark:text-primary-dark flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
                 </svg>
-                <span>Unlimited trackers and entries</span>
+                <span>Unlimited entries on every tracker</span>
               </li>
             </ul>
           </div>
@@ -54,7 +55,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               style="width:600px;height:350px;background-color: ">
             </creattie-embed>
           </div>
-          <script is:inline src="https://creattie.com/js/embed.js?id=3f6954fde297cd31b441"></script>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -68,7 +68,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               style="width:600px;height:350px;background-color: ">
             </creattie-embed>
           </div>
-          <script is:inline src="https://creattie.com/js/embed.js?id=3f6954fde297cd31b441"></script>
           <div class="order-1 lg:order-2">
             <div class="inline-block px-4 py-1 bg-tertiary/10 dark:bg-tertiary-dark/10 text-tertiary dark:text-tertiary-dark rounded-full text-sm font-medium mb-4">
               AI-Powered
@@ -113,7 +112,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             </div>
             <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">Your Data, Your Device</h2>
             <p class="text-lg text-gray-600 dark:text-gray-400 mb-6">
-              Trackly is designed with privacy as a core principle. All your tracking data is stored locally on your device using SQLite. No accounts required, no data sent to servers, complete offline functionality with comprehensive backup and export options.
+              Trackly is designed with privacy as a core principle. All your tracking data is stored locally on your device using SQLite. No accounts required, and core tracking works completely offline. Data only leaves your device when you choose an online feature such as AI or template sharing, with comprehensive backup and export options.
             </p>
             <ul class="space-y-3">
               <li class="flex items-start gap-3">
@@ -152,7 +151,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               style="width:600px;height:350px;background-color: ">
             </creattie-embed>
           </div>
-          <script is:inline src="https://creattie.com/js/embed.js?id=3f6954fde297cd31b441"></script>
         </div>
 
         <!-- Smart Reminders Section -->
@@ -292,7 +290,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               style="width:600px;height:350px;background-color: ">
             </creattie-embed>
           </div>
-          <script is:inline src="https://creattie.com/js/embed.js?id=3f6954fde297cd31b441"></script>
         </div>
 
         <!-- Advanced Charting Section -->
@@ -307,7 +304,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               style="width:600px;height:350px;background-color: ">
             </creattie-embed>
           </div>
-          <script is:inline src="https://creattie.com/js/embed.js?id=3f6954fde297cd31b441"></script>
           <div class="order-1 lg:order-2">
             <div class="inline-block px-4 py-1 bg-secondary/10 dark:bg-secondary-dark/10 text-secondary dark:text-secondary-dark rounded-full text-sm font-medium mb-4">
               Visualize Everything
@@ -462,7 +458,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <p class="text-xl text-gray-700 dark:text-gray-300 mb-8">
           Download Trackly now and start tracking what matters to you.
         </p>
-        <a href={`${base}/#download`} class="btn-primary text-lg px-8 py-4">
+        <a href={downloadUrl} class="btn-primary text-lg px-8 py-4">
           <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
             <path d="M17.6,9.48l1.84-3.18c0.16-0.31,0.04-0.69-0.26-0.85c-0.29-0.15-0.65-0.06-0.83,0.22l-1.88,3.24 c-2.86-1.21-6.08-1.21-8.94,0L5.65,5.67c-0.19-0.29-0.58-0.38-0.87-0.2C4.5,5.65,4.41,6.01,4.56,6.3L6.4,9.48 C3.3,11.25,1.28,14.44,1,18h22C22.72,14.44,20.7,11.25,17.6,9.48z M7,15.25c-0.69,0-1.25-0.56-1.25-1.25 c0-0.69,0.56-1.25,1.25-1.25S8.25,13.31,8.25,14C8.25,14.69,7.69,15.25,7,15.25z M17,15.25c-0.69,0-1.25-0.56-1.25-1.25 c0-0.69,0.56-1.25,1.25-1.25s1.25,0.56,1.25,1.25C18.25,14.69,17.69,15.25,17,15.25z"/>
           </svg>

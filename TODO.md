@@ -17,53 +17,14 @@ A modern, Astro-based website for Trackly with:
 - Mobile-first design
 
 ✅ **Infrastructure:**
-- Astro 5.x + Tailwind CSS 4.x
+- Astro 5.x + Tailwind CSS 3.x
 - Optimized for performance
 - SEO-ready
 - Deployment configurations
 
 ---
 
-## ⚠️ Known Issue & Quick Fix
-
-The build currently fails due to Tailwind v4 custom utility classes. This is a **simple fix**:
-
-### Option 1: Quick Fix (Replace Custom Classes)
-
-Replace these custom classes throughout the pages:
-
-| Current (Custom) | Replace With (Standard Tailwind) |
-|---|---|
-| `btn-primary` | `bg-[#6750A4] text-white px-6 py-3 rounded-full font-medium shadow-lg hover:shadow-xl transition-all duration-200 inline-flex items-center gap-2` |
-| `btn-secondary` | `bg-[#EADDFF] text-[#6750A4] px-6 py-3 rounded-full font-medium hover:shadow-md transition-all duration-200 inline-flex items-center gap-2` |
-| `card` | `bg-white dark:bg-gray-900 rounded-3xl p-6 shadow-md hover:shadow-lg transition-all duration-200` |
-| `font-display` | `font-bold` (and add `style="font-family: 'Poppins', sans-serif;"`) |
-| `section-padding` | `py-16 md:py-24` |
-
-### Option 2: Downgrade to Tailwind v3 (Easier)
-
-1. Update `package.json`:
-   ```json
-   "@tailwindcss/vite": "^3.4.17"
-   "tailwindcss": "^3.4.17"
-   ```
-
-2. Run:
-   ```bash
-   cd website
-   npm install
-   npm run build
-   ```
-
-This will make all custom classes work immediately!
-
----
-
 ## Next Steps
-
-### 1. Fix the Build Issue
-
-Choose one of the options above and apply the fix.
 
 ### 2. Add Real Screenshots
 
